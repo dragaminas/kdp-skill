@@ -27,4 +27,6 @@ Al preparar una edición impresa o planificar sus ilustraciones, ofrece de ofici
 - Para operar KDP, Author Central, A+, Select, promociones o Amazon Ads, consulta [operación en plataformas](references/operaciones-kdp.md).
 - Para calcular resultados, interpretar informes y planear optimizaciones, consulta [medición y rentabilidad](references/medicion.md).
 
+Antes de subir o publicar cualquier versión, pasa la [comprobación antes de publicar](references/produccion-editorial.md#comprobación-antes-de-publicar) y resuelve lo pendiente del registro del proyecto. Para proponer público y género, sigue la [clasificación por público y género](references/investigacion-promocion.md#clasificación-por-público-y-género).
+
 Una petición concreta no exige ejecutar todos los procedimientos. Para tareas externas, actúa dentro de lo que el usuario haya autorizado y de las capacidades y permisos del entorno. Prepara y muestra un resumen verificable antes de publicar, comprometer gasto o cambiar condiciones relevantes cuando los detalles no estén cubiertos por la autorización recibida. Enviar mensajes a terceros requiere una instrucción explícita. Ante autenticación adicional, deja que el usuario la resuelva; nunca solicites ni registres contraseñas, cookies o datos bancarios. Ante un resultado incierto, comprueba el estado antes de repetir la acción.
