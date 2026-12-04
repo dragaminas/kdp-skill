@@ -1,0 +1,16 @@
+Autocompletado de Amazon.es, Tienda Kindle (completion.amazon.es, alias=digital-text), 2026-12-04.
+Devuelve una sola sugerencia por consulta. Prefijo consultado -> sugerencia:
+'novela juvenil ' -> novela juvenil fantasía
+'realismo magico ' -> realismo magico libros
+'realismo mágico' -> realismo mágico
+'libros sobre el duelo ' -> libros sobre el duelo despues de la muerte
+'libros sobre el duelo' -> libros sobre el duelo
+'duelo ' -> duelo mascota
+'libros cubanos' -> libros cubanos
+'novela corta' -> novela corta
+'literatura cubana' -> literatura cubana
+'novela cubana' -> novela cubana
+'padre e hijo' -> padre e hijo comparten esposa
+'amistad ' -> amistad sigman
+'novela de inic' -> (nada)
+Las 7 frases completas recomendadas -> (nada) en todas (ver palabras.json).

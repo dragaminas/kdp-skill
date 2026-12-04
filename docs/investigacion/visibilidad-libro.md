@@ -31,33 +31,33 @@ Ayuda de KDP «Categorías» (https://kdp.amazon.com/es_ES/help/topic/G200652170
 
 > Si quiere que su libro aparezca en las categorías Infantil y juvenil, establezca la edad de lectura en uno de estos rangos: 0-2 3-5 6-8 9-12. Si quiere que su libro aparezca en las categorías Adolescentes y jóvenes, establezca la edad de lectura entre 13 y 17 años. Notas: Amazon.de: las categorías de Adolescentes y jóvenes van desde los 12 hasta los 15 años. Amazon.com y Amazon.co.uk: los libros juveniles que indiquen una edad mínima de lectura de 12 años pueden clasificarse en Infantil o Adolescentes.
 
-**Recomendación:** edad de lectura **mínima 12**. Con 12, Amazon.com y Amazon.co.uk pueden poner el libro en «Adolescentes y jóvenes», y Amazon.de lo pone ahí sin dudar. La máxima se deja en blanco o en 17. La ayuda no dice si la edad máxima limita las categorías de adultos (sin verificar), pero la categoría 3 es de adultos y no depende de la edad. Responder «No» a «título o imágenes sexualmente explícitos». Si se responde «Sí», se pierde lo juvenil.
+**Recomendación:** edad de lectura **de 12 a 17** (KDP pide mínima y máxima para las búsquedas por edad: https://kdp.amazon.com/en_US/help/topic/G201506310). Con mínima 12, Amazon.de lo pone en «Adolescentes y jóvenes», pero Amazon.com y Amazon.co.uk **pueden** ponerlo en Infantil o en Adolescentes según el resto de datos; no está garantizado. Si Eric quiere asegurar las categorías juveniles 1 y 2, la mínima tiene que ser 13. Es una decisión suya: 12 respeta su clasificación «a partir de 12»; 13 asegura la estantería de adolescentes. La categoría 3 es de adultos y no depende de la edad (sin verificar). Responder «No» a «título o imágenes sexualmente explícitos». Si se responde «Sí», se pierde lo juvenil.
 
 ### 1.2 Categorías (KDP deja elegir 3)
 
 **Hallazgo:** en el árbol de categorías de Amazon.com **no existe un nodo «Realismo mágico»**. Ni en Ficción literaria, ni en Ficción de género, ni en Juvenil, ni en Fantasía (árbol recorrido en `/gp/bestsellers/digital-text/…`; nodos en `datos/nodos.json`). Por eso el realismo mágico va en las **palabras clave** (§1.3). Si el selector de KDP ofreciera una categoría de realismo mágico, conviene que sustituya a la 3.
 
-Competencia: «novela» y «realismo mágico» cuentan los ebooks de la categoría que coinciden con esas palabras (casi todos en español). «En español en el top» es cuántos de los ~60 primeros más vendidos están en español. Fuente: `datos/competencia-categorias.json`.
+Competencia: «novela» y «realismo mágico» cuentan los ebooks de la categoría que coinciden con esas palabras (casi todos en español). «En español en el top» es una aproximación: cuántos de los ~60 primeros más vendidos tienen «Spanish Edition» o tildes/eñes en el título (el script no lee el idioma real). La ruta «Genre Fiction › Death, Grief & Bereavement» es la que muestra la página de Genre Fiction; en `nodos.json` aparece bajo «Biographical & Autofiction» porque la barra lateral lista categorías hermanas. Comprobar en el selector de KDP. Fuente: `datos/competencia-categorias.json`.
 
 | # | Categoría (nombre en Amazon.com; el selector de KDP en español la traduce) | Por qué | Competencia: «novela» / «realismo mágico» | En español en el top | Propuesta |
 |---|---|---|---|---|---|
 | **1** | Teen & Young Adult › Literature & Fiction › **Coming of Age** (Juvenil › Literatura y ficción › Iniciación) | Es la clasificación principal: novela de iniciación juvenil | 97 / 6 | 0 de 60 | **Sí** |
-| **2** | Teen & Young Adult › Social Issues › **Death** (Juvenil › Temas sociales › Muerte y duelo) | El duelo por la abuela es el centro del libro | 3 / — (medida poco fiable) | 2 de 58 | **Sí** |
+| **2** | Teen & Young Adult › Social Issues › **Death** (Juvenil › Temas sociales › Muerte y duelo) | El duelo por la abuela es el centro del libro | 3 / 1 232 (medida incoherente: la búsqueda dentro de esta categoría no filtra bien) | 2 de 58 | **Sí** |
 | **3** | Literature & Fiction › Genre Fiction › **Death, Grief & Bereavement** (Literatura y ficción › Muerte, duelo y pérdida) | La clasificación secundaria para adultos, con poca competencia | 129 / 13 | 1 de 60 | **Sí** |
 | alt. | Literature & Fiction › Genre Fiction › Coming of Age | Secundaria para adultos, «novela de iniciación» | 530 / 21 | 0 de 60 | Si se prefiere el lado «iniciación» al lado «duelo» |
 | alt. | Teen & Young Adult › Literature & Fiction › Loners & Outcasts | La amistad con Lucio, el marginado | 5 / 1 | 0 de 59 | Muy poca competencia, pero encaja menos |
 | alt. | Literature & Fiction › Small Town & Rural | El pueblo rural cubano | 2 169 / 62 | 2 de 60 | Mucha competencia |
 | no | Literature & Fiction › Foreign Language Fiction › Spanish | Amazon.com ya agrupa así los libros en español | 53 503 / 4 110 | 32 de 59 | No: es enorme y es la de Isabel Allende |
 
-**Por qué así:** en las tres propuestas los más vendidos son libros en inglés, y en español apenas hay competencia. Un libro en español con pocas ventas puede entrar en el top de esas listas, y Amazon muestra la etiqueta «n.º 1 en…» en la ficha. Las de duelo y las de iniciación juvenil tienen menos de 130 títulos que coincidan con «novela».
+**Por qué así:** en las tres propuestas los más vendidos son libros en inglés, y en español apenas hay competencia. Hipótesis (sin fuente ni medición del ranking): en listas con poca competencia en español es más fácil subir puestos con pocas ventas. Las de duelo y las de iniciación juvenil tienen menos de 130 títulos que coincidan con «novela».
 
 ### 1.3 Siete palabras clave
 
 Reglas de KDP (https://kdp.amazon.com/en_US/help/topic/G201298500): hasta 7 casillas, una palabra o frase corta en cada una. No repetir título ni autor. No usar opiniones de calidad («el mejor»), términos temporales («nuevo»), marcas ni nombres de otros autores, ni nombres de programas de Amazon. Se pueden encadenar varias palabras en una casilla.
 
-Competencia = resultados en la Tienda Kindle de Amazon.com con esa búsqueda (`datos/palabras.json`). Cuantos menos resultados, más fácil aparecer en la primera página. «Amazon.es la sugiere» = el autocompletado de Amazon.es devuelve esa búsqueda: señal de que la gente la escribe. El autocompletado solo da una sugerencia por consulta, así que que no salga no prueba que nadie la busque.
+Competencia = resultados en la Tienda Kindle de Amazon.com con esa búsqueda (`datos/palabras.json`). Menos resultados significa menos libros con los que competir por esa búsqueda; la posición final también depende de las ventas y otros factores (ayuda de KDP). «Amazon.es autocompleta» = lo que devuelve el autocompletado de Amazon.es para **una parte** de la frase (la frase completa no devuelve nada en ninguna de las siete): señal de que la gente escribe esa parte. Datos en `datos/autocompletado-amazon-es.txt`. Solo da una sugerencia por consulta, así que que no salga no prueba que nadie la busque.
 
-| # | Palabra clave | Competencia (resultados Kindle) | Amazon.es la sugiere | Demanda fuera de Amazon | Por qué |
+| # | Palabra clave | Competencia (resultados Kindle) | Amazon.es autocompleta | Demanda fuera de Amazon | Por qué |
 |---|---|---|---|---|---|
 | 1 | **realismo mágico juvenil** | 79 | «realismo mágico» sí (8 192 resultados solo) | Google sugiere «libros de realismo mágico para niños» | Nombra el género, que no tiene categoría propia |
 | 2 | **novela corta juvenil** | 1 230 | «novela corta» sí | Google: «novelas cortas para adolescentes de secundaria», «libros cortos para leer en un día» | Dice que es corta, que es justo lo que buscan los profesores |
@@ -160,13 +160,13 @@ La página ya existe (`/escritura/el-rompedor-de-burbujas`) y la rehace el ticke
   "audience": { "@type": "PeopleAudience", "suggestedMinAge": 12 },
   "about": ["duelo", "abuela", "relación padre e hijo", "amistad", "Cuba rural"],
   "workExample": [
-    { "@type": "Book", "bookFormat": "https://schema.org/EBook", "isbn": "<ASIN o ISBN del ebook>", "url": "<enlace de Amazon>" },
+    { "@type": "Book", "bookFormat": "https://schema.org/EBook", "identifier": { "@type": "PropertyValue", "propertyID": "ASIN", "value": "<ASIN del ebook>" }, "url": "<enlace de Amazon>" },
     { "@type": "Book", "bookFormat": "https://schema.org/Paperback", "isbn": "<ISBN de la tapa blanda>", "numberOfPages": "<n.º>", "url": "<enlace de Amazon>" }
   ]
 }
 ```
 
-`typicalAgeRange` y `audience` son de schema.org (https://schema.org/typicalAgeRange, https://schema.org/PeopleAudience). Google no saca de ahí un resultado enriquecido para autores sueltos: las «Book actions» son solo para grandes proveedores (https://developers.google.com/search/docs/appearance/structured-data/book). Aun así, es lo que leen los buscadores y las IA para saber edad y género. Para salir en AI Overviews basta con estar indexado y tener texto útil (https://developers.google.com/search/docs/appearance/ai-features). El robots.txt de la web ya deja pasar a Googlebot, OAI-SearchBot y PerplexityBot (informe SEO de ericcorderoArt §3).
+`typicalAgeRange` y `audience` son de schema.org (https://schema.org/typicalAgeRange, https://schema.org/PeopleAudience). Google no saca de ahí un resultado enriquecido para autores sueltos: las «Book actions» son solo para grandes proveedores (https://developers.google.com/search/docs/appearance/structured-data/book). Aun así, deja escritos en la página la edad y el género de forma que una máquina los pueda leer; que cada IA los use no está documentado. Para salir en AI Overviews basta con estar indexado y tener texto útil (https://developers.google.com/search/docs/appearance/ai-features). El robots.txt de la web ya deja pasar a Googlebot, OAI-SearchBot y PerplexityBot (informe SEO de ericcorderoArt §3).
 
 ---
 
