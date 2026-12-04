@@ -39,6 +39,16 @@ _CUERPO_INDICE_ODT = re.compile(
     r"(?P<cierre></text:index-body\s*>)",
     re.DOTALL,
 )
+# Párrafos sueltos: en muchas maquetas el número de capítulo es un párrafo con estilo
+# (<p class="capitulo"> en el EPUB, <text:p text:style-name="P5"> en el ODT), no un título.
+# Solo cuentan si todo su texto es exactamente el número.
+_PARRAFOS_XHTML = re.compile(
+    r"(?P<apertura><p\b" + _ATR + r">)(?P<contenido>.*?)(?P<cierre></p\s*>)", re.DOTALL
+)
+_PARRAFOS_ODT = re.compile(
+    r"(?P<apertura><text:p\b" + _ATR + r">)(?P<contenido>.*?)(?P<cierre></text:p\s*>)",
+    re.DOTALL,
+)
 _ELEMENTOS_ODT_INDICE = re.compile(
     r"(?P<apertura><text:p\b" + _ATR + r">)(?P<contenido>.*?)(?P<cierre></text:p\s*>)",
     re.DOTALL,
@@ -95,12 +105,43 @@ def _contiene_en_elementos(
     return False
 
 
+def _texto_plano(contenido: str) -> str:
+    return "".join(
+        parte.group(2) for parte in _TEXTO_O_ETIQUETA.finditer(contenido) if parte.group(1) is None
+    ).strip()
+
+
+def _sustituir_en_parrafos_solos(
+    xml: str, elementos: re.Pattern[str], de: str, a: str
+) -> tuple[str, int]:
+    """Cambia el número en los párrafos cuyo texto entero es exactamente `de`."""
+    patron = _patron_palabra(de)
+    cambios = 0
+
+    def reemplazar(coincidencia: re.Match[str]) -> str:
+        nonlocal cambios
+        contenido = coincidencia.group("contenido")
+        if _texto_plano(contenido) != de:
+            return coincidencia.group(0)
+        contenido_nuevo, n = _sustituir_en_texto(contenido, patron, a)
+        cambios += n
+        return coincidencia.group("apertura") + contenido_nuevo + coincidencia.group("cierre")
+
+    return elementos.sub(reemplazar, xml), cambios
+
+
+def _hay_parrafo_solo(xml: str, elementos: re.Pattern[str], numero: str) -> bool:
+    return any(_texto_plano(c.group("contenido")) == numero for c in elementos.finditer(xml))
+
+
 def renumerar_texto_xml(xml: str, tipo: str, de: str, a: str) -> tuple[str, int]:
     """Devuelve el XML corregido y el número de sustituciones realizadas."""
     patron = _patron_palabra(de)
 
     if tipo == "xhtml":
-        return _sustituir_en_elementos(xml, _ELEMENTOS_XHTML, patron, a)
+        xml_nuevo, cambios = _sustituir_en_elementos(xml, _ELEMENTOS_XHTML, patron, a)
+        xml_nuevo, n = _sustituir_en_parrafos_solos(xml_nuevo, _PARRAFOS_XHTML, de, a)
+        return xml_nuevo, cambios + n
     if tipo == "nav":
         return _sustituir_en_elementos(xml, _ELEMENTOS_NAV, patron, a)
     if tipo == "ncx":
@@ -123,7 +164,8 @@ def renumerar_texto_xml(xml: str, tipo: str, de: str, a: str) -> tuple[str, int]
             )
 
         xml_nuevo = _CUERPO_INDICE_ODT.sub(reemplazar_indice, xml_nuevo)
-        return xml_nuevo, cambios
+        xml_nuevo, n = _sustituir_en_parrafos_solos(xml_nuevo, _PARRAFOS_ODT, de, a)
+        return xml_nuevo, cambios + n
     raise ValueError(f"tipo desconocido: {tipo}")
 
 
@@ -152,11 +194,17 @@ def _es_nav(nombre: str, texto: str = "") -> bool:
     ) is not None
 
 
-def _hay_titulo_con_destino(xml: str, tipo: str, patron: re.Pattern[str]) -> bool:
+def _hay_titulo_con_destino(
+    xml: str, tipo: str, patron: re.Pattern[str], numero: str = ""
+) -> bool:
     if tipo == "xhtml":
-        return _contiene_en_elementos(xml, _ELEMENTOS_XHTML, patron)
+        return _contiene_en_elementos(xml, _ELEMENTOS_XHTML, patron) or (
+            bool(numero) and _hay_parrafo_solo(xml, _PARRAFOS_XHTML, numero)
+        )
     if tipo == "odt":
-        return _contiene_en_elementos(xml, _ELEMENTOS_ODT_TITULO, patron)
+        return _contiene_en_elementos(xml, _ELEMENTOS_ODT_TITULO, patron) or (
+            bool(numero) and _hay_parrafo_solo(xml, _PARRAFOS_ODT, numero)
+        )
     return False
 
 
@@ -181,7 +229,7 @@ def renumerar_fichero(entrada: str, salida: str, de: str, a: str) -> dict[str, i
         if tipo is None:
             continue
         texto = datos.decode("utf-8")
-        if _hay_titulo_con_destino(texto, tipo, patron_destino):
+        if _hay_titulo_con_destino(texto, tipo, patron_destino, a):
             raise ValueError(f"ya existe {a} en un título")
 
     cambios: dict[str, int] = {}

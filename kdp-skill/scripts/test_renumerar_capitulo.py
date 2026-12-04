@@ -68,14 +68,48 @@ class RenumerarCapituloTest(unittest.TestCase):
         xml = (
             '<text:index-body><text:p text:style-name="C1">XX<text:tab/>87'
             '</text:p></text:index-body><text:h text:outline-level="1">XX'
-            "</text:h><text:p>XX</text:p>"
+            "</text:h><text:p>XX años</text:p>"
         )
         esperado = (
             '<text:index-body><text:p text:style-name="C1">XIX<text:tab/>87'
             '</text:p></text:index-body><text:h text:outline-level="1">XIX'
-            "</text:h><text:p>XX</text:p>"
+            "</text:h><text:p>XX años</text:p>"
         )
         self.assertEqual(renumerar_texto_xml(xml, "odt", "XX", "XIX"), (esperado, 2))
+
+    def test_xhtml_parrafo_de_capitulo(self):
+        # Así viene en Libro-Kindle-capitulos-revisados.epub: el número es un <p class="capitulo">.
+        xml = (
+            '<p class="para0 capitulo" id="cap-xx"><span class="span1">XX</span></p>'
+            '<p class="para1"><span class="span1">XX años después</span></p>'
+        )
+        esperado = (
+            '<p class="para0 capitulo" id="cap-xx"><span class="span1">XIX</span></p>'
+            '<p class="para1"><span class="span1">XX años después</span></p>'
+        )
+        self.assertEqual(renumerar_texto_xml(xml, "xhtml", "XX", "XIX"), (esperado, 1))
+
+    def test_odt_parrafo_de_capitulo(self):
+        # Así viene en Interior-capitulos-parrafo.odt: el número es un <text:p> con estilo P5.
+        xml = (
+            '<text:p text:style-name="P5">XVIII</text:p><text:p text:style-name="P6">Texto.</text:p>'
+            '<text:p text:style-name="P5">XX</text:p><text:p text:style-name="P6">XX veces.</text:p>'
+        )
+        esperado = (
+            '<text:p text:style-name="P5">XVIII</text:p><text:p text:style-name="P6">Texto.</text:p>'
+            '<text:p text:style-name="P5">XIX</text:p><text:p text:style-name="P6">XX veces.</text:p>'
+        )
+        self.assertEqual(renumerar_texto_xml(xml, "odt", "XX", "XIX"), (esperado, 1))
+
+    def test_ya_existe_como_parrafo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            entrada = os.path.join(tmp, "libro.odt")
+            self.crear_zip(
+                entrada,
+                {"content.xml": '<text:p text:style-name="P5">XIX</text:p><text:p text:style-name="P5">XX</text:p>'},
+            )
+            with self.assertRaises(ValueError):
+                renumerar_fichero(entrada, os.path.join(tmp, "salida.odt"), "XX", "XIX")
 
     def test_epub_completo(self):
         with tempfile.TemporaryDirectory() as directorio:
@@ -125,7 +159,7 @@ class RenumerarCapituloTest(unittest.TestCase):
             xml = (
                 '<text:index-body><text:p text:style-name="C1">XX<text:tab/>87'
                 '</text:p></text:index-body><text:h text:outline-level="1">XX'
-                "</text:h><text:p>XX</text:p>"
+                "</text:h><text:p>XX años</text:p>"
             )
             self.crear_zip(
                 entrada,

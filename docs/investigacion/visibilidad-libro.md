@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 1 | Aprobar en la sala las categorías y las 7 palabras clave | Ahora | §1.2 y §1.3 |
 | 2 | Aprobar en la sala la lista de reseñadores | Ahora | §4 |
-| 3 | Pasar el script de numeración por el EPUB y los ODT, regenerar el PDF y comprobarlos en Kindle Previewer y LibreOffice | Antes de subir a KDP (en el PC) | §7 |
+| 3 | Mirar en Kindle Previewer el EPUB ya corregido (capítulo XIX) | Antes de subir a KDP | §7 |
 | 4 | Rellenar en KDP: edad de lectura, categorías, palabras clave y descripción | Al crear el título | §1 |
 | 5 | Elegir una sola forma del título (la web pone «El Rompedor de Burbujas»; el ticket, «El rompedor de burbujas») y usarla igual en KDP, Goodreads, Wikidata y la web | Antes de publicar | §2 |
 | 6 | Alta en Author Central (Amazon.com), Goodreads Author Program y, tras publicar, Wikidata | Al publicar | §2 |
@@ -286,22 +286,23 @@ Evidencia = sugerencias del autocompletado de Google o YouTube en español (cons
 
 ## 7. Capítulo mal numerado «XX» → «XIX» (historia 7)
 
-Los ficheros de maqueta (`KDP-preparacion/…epub` y los ODT del interior y del índice) están en el PC de Eric: no están en este servidor ni en su Google Drive. Por eso este ticket entrega una **herramienta probada** y deja la ejecución para el PC.
+**Hecho en el PC el 2026-12-04** (el Manager pasó el script por los ficheros de maqueta, que solo están allí). Los originales no se tocan; las versiones corregidas llevan `-XIX` en el nombre:
+
+| Fichero corregido (en `obras/El rompedor de burbujas/KDP-preparacion/`) | Qué cambió | Comprobado |
+|---|---|---|
+| `Libro-Kindle-capitulos-revisados-XIX.epub` | el número del capítulo en el texto y la tabla de navegación de Kindle (`toc.xhtml` y `toc.ncx`) | la secuencia queda XVI, XVII, XVIII, XIX en los tres sitios; ningún «XX» suelto; zip íntegro con `mimetype` primero |
+| `revision-capitulos/Interior-capitulos-parrafo-XIX.odt` | el número del capítulo (párrafo con estilo P5); este ODT no tiene índice | la secuencia queda XVI, XVII, XVIII, XIX; ningún «XX» suelto; zip íntegro |
 
 - **Script:** `kdp-skill/scripts/renumerar_capitulo.py ENTRADA SALIDA --de XX --a XIX`. Funciona con EPUB y ODT y solo usa Python estándar.
 - **Dónde cambia el número:**
   - en los títulos de capítulo (h1-h6 en el EPUB, `text:h` en el ODT);
+  - en los **párrafos sueltos cuyo texto entero es el número** (`<p class="capitulo">` en el EPUB, `<text:p>` con estilo en el ODT): así está maquetado este libro, y la primera versión del script no los veía;
   - en el índice de LibreOffice (`text:index-body`);
   - en la **tabla de navegación del ebook de Kindle** (`nav.xhtml`/`toc.xhtml` y `toc.ncx`) y en las páginas de índice del EPUB.
-- **Dónde no lo cambia:** ids, enlaces, el texto corrido, ni «XXI» o «XXX».
-- **Cuándo se niega:** si «XIX» ya existe como título, o si la salida es la misma que la entrada (nunca sobrescribe).
-- **Pruebas:** `python3 -m unittest kdp-skill/scripts/test_renumerar_capitulo.py -v` → `Ran 13 tests … OK`. Cubren título, índice ODT, nav, ncx, `toc.xhtml`, atributos con «>», negativa si ya existe, el zip con `mimetype` primero y sin comprimir, y la CLI.
-- **Pasos en el PC:**
-  1. Pasar el script por cada fichero: el EPUB de Kindle, el ODT del interior y el ODT del índice.
-  2. Mirar la salida: tiene que listar cada miembro cambiado.
-  3. Abrir el EPUB nuevo en Kindle Previewer y comprobar el título y la tabla de navegación.
-  4. Abrir los ODT en LibreOffice, actualizar el índice y exportar de nuevo el PDF del interior.
-  - Si el script dice «Sin cambios», el número está escrito de otra forma (por ejemplo, con entidades): se corrige a mano.
+- **Dónde no lo cambia:** ids, enlaces, el texto corrido (un párrafo «XX años después» no se toca), ni «XXI» o «XXX».
+- **Cuándo se niega:** si «XIX» ya existe como título o como párrafo suelto, o si la salida es la misma que la entrada (nunca sobrescribe).
+- **Pruebas:** `python -m unittest kdp-skill/scripts/test_renumerar_capitulo.py -v` → `Ran 16 tests … OK`. Las tres nuevas (párrafo de capítulo en EPUB y en ODT, negativa si «XIX» ya es un párrafo) fallan con la versión anterior del script.
+- **Lo que queda:** el PDF del interior impreso de 106 páginas (`Interior-impreso-capitulos-revisados.pdf`) se montó insertando las ilustraciones en un PDF de 98 páginas con scripts propios (`recursos/`); exportar el ODT corregido da 98 páginas sin ilustraciones. Rehacerlo es un ticket aparte del PC. Antes de subir a KDP, abrir el EPUB corregido en Kindle Previewer.
 
 ---
 
