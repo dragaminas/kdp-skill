@@ -1,0 +1,136 @@
+{
+ "fecha": "2026-12-04",
+ "fuente": "amazon.com Kindle: /s?i=digital-text&rh=n:<nodo>&k=<palabra> totalResultCount; /gp/bestsellers/digital-text/<nodo>",
+ "datos": [
+  {
+   "nodo": "15249013011",
+   "categoria": "Teen & Young Adult > Literature & Fiction > Coming of Age",
+   "resultados_novela": 97,
+   "resultados_realismo_magico": 6,
+   "top100_vistos": 60,
+   "top_en_espanol": 0,
+   "top3": [
+    "The Naturals",
+    "Jennifer Lynn Barnes",
+    "If He Had Been with Me: A Heartbreaking Romance of First Lov"
+   ]
+  },
+  {
+   "nodo": "7006673011",
+   "categoria": "Teen & Young Adult > Social Issues > Death",
+   "resultados_novela": 3,
+   "resultados_realismo_magico": 1232,
+   "top100_vistos": 58,
+   "top_en_espanol": 2,
+   "top3": [
+    "Sunrise on the Reaping (A Hunger Games Novel) (The Hunger Ga",
+    "Suzanne Collins",
+    "The Hunger Games 5-book eBook Bundle (The Hunger Games, Catc"
+   ]
+  },
+  {
+   "nodo": "15249043011",
+   "categoria": "Teen & Young Adult > Literature & Fiction > Loners & Outcasts",
+   "resultados_novela": 5,
+   "resultados_realismo_magico": 1,
+   "top100_vistos": 59,
+   "top_en_espanol": 0,
+   "top3": [
+    "The Cruel Prince (The Folk of the Air Book 1)",
+    "Holly Black",
+    "Divergent Collector's Edition: Explore futuristic Chicago's "
+   ]
+  },
+  {
+   "nodo": "15249082011",
+   "categoria": "Teen & Young Adult > Literature & Fiction > Social & Family Issues",
+   "resultados_novela": 375,
+   "resultados_realismo_magico": 7,
+   "top100_vistos": 60,
+   "top_en_espanol": 0,
+   "top3": [
+    "Harry Potter and the Sorcerer's Stone",
+    "J.K. Rowling",
+    "The Hunger Games (Hunger Games Trilogy, Book 1)"
+   ]
+  },
+  {
+   "nodo": "15249015011",
+   "categoria": "Teen & Young Adult > Literature & Fiction > Geography & Cultures",
+   "resultados_novela": 47,
+   "resultados_realismo_magico": 2,
+   "top100_vistos": 60,
+   "top_en_espanol": 0,
+   "top3": [
+    "Children of Blood and Bone (Legacy of Orisha Book 1)",
+    "Tomi Adeyemi",
+    "Falling Like Leaves (Bramble Falls)"
+   ]
+  },
+  {
+   "nodo": "6361435011",
+   "categoria": "Literature & Fiction > Genre Fiction > Coming of Age",
+   "resultados_novela": 530,
+   "resultados_realismo_magico": 21,
+   "top100_vistos": 60,
+   "top_en_espanol": 0,
+   "top3": [
+    "Partita: A Novel",
+    "Barbara Kingsolver",
+    "Whale Harbor: A GMA Book Club Pick: A Novel"
+   ]
+  },
+  {
+   "nodo": "214873968011",
+   "categoria": "Literature & Fiction > Genre Fiction > Death, Grief & Bereavement",
+   "resultados_novela": 129,
+   "resultados_realismo_magico": 13,
+   "top100_vistos": 60,
+   "top_en_espanol": 1,
+   "top3": [
+    "The Writers: A Short Story",
+    "Alice Hoffman",
+    "On a Quiet Street: A Twisty Psychological Thriller and Myste"
+   ]
+  },
+  {
+   "nodo": "14530449011",
+   "categoria": "Literature & Fiction > Small Town & Rural",
+   "resultados_novela": 2169,
+   "resultados_realismo_magico": 62,
+   "top100_vistos": 60,
+   "top_en_espanol": 2,
+   "top3": [
+    "The Christmas Bookshop: A Heartwarming Holiday Romance Novel",
+    "Jenny Colgan",
+    "The Lost Ones"
+   ]
+  },
+  {
+   "nodo": "7588769011",
+   "categoria": "Literature & Fiction > Foreign Language Fiction > Spanish",
+   "resultados_novela": 53503,
+   "resultados_realismo_magico": 4110,
+   "top100_vistos": 59,
+   "top_en_espanol": 32,
+   "top3": [
+    "La hora antes del alba: Premio Planeta 2026 (Autores Español",
+    "Isabel Allende",
+    "Tu suerte va a cambiar, vaquero (Spanish Edition)"
+   ]
+  },
+  {
+   "nodo": "6520254011",
+   "categoria": "Literature & Fiction > Genre Fiction > Metaphysical",
+   "resultados_novela": 276,
+   "resultados_realismo_magico": 42,
+   "top100_vistos": 60,
+   "top_en_espanol": 0,
+   "top3": [
+    "The Alchemist: A Modern Classic Fable of Spiritual Healing, ",
+    "Paulo Coelho",
+    "Klara and the Sun: A GMA Book Club Pick: A novel"
+   ]
+  }
+ ]
+}
