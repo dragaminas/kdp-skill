@@ -174,6 +174,8 @@ La página ya existe (`/escritura/el-rompedor-de-burbujas`) y la rehace el ticke
 
 **Regla de oro:** se ofrece el ejemplar sin exigir reseña ni condicionarla, y se avisa de que la reseña es libre. Amazon prohíbe reseñas pagadas o a cambio de algo (https://www.amazon.com/gp/help/customer/display.html?nodeId=GLHXEX85MENUE4XF). Nadie envía nada sin Eric: los borradores están en su Gmail.
 
+**Lista aprobada por Eric en la sala el 2026-12-08.**
+
 ### 4.1 Blogs con condiciones publicadas (se pueden contactar ya)
 
 | Blog | Enlace | Acepta autopublicados | Formato | Contacto | Encaje |
@@ -221,7 +223,7 @@ YouTube, TikTok e Instagram no dejan leer las bios desde aquí, así que **ningu
 1. **«Propuesta de reseña: El rompedor de burbujas (novela corta juvenil)»**, para los formularios y correos de los blogs.
 2. **«Para tu canal: novela corta juvenil de realismo mágico cubano»**, para el correo de negocios o el mensaje directo de los creadores.
 
-Los dos ofrecen el ejemplar (EPUB o, más adelante, papel) y dicen que la reseña es libre y que no se espera nada a cambio. En la primera línea dicen dónde mandarlos. El hueco «[nombre]» y una frase sobre un vídeo o una reseña concreta suyos los rellena Eric en cada envío.
+**Decidido por Eric (2026-12-08):** el ejemplar se ofrece descargándolo gratis en Amazon durante los días de promoción gratuita de KDP Select, no enviando el EPUB; el Manager adapta los borradores. Los dos dicen que la reseña es libre y que no se espera nada a cambio. En la primera línea dicen dónde mandarlos. El hueco «[nombre]» y una frase sobre un vídeo o una reseña concreta suyos los rellena Eric en cada envío.
 
 ### 4.5 Listas temáticas y de Goodreads
 
