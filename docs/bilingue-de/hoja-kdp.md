@@ -63,7 +63,7 @@ KDP pregunta: «¿Ha utilizado herramientas de IA para crear textos, imágenes o
 | ISBN | Obtener un ISBN gratuito de KDP (sello «Independently published») |
 | Fecha de publicación | — (la de hoy) |
 | Tinta y papel | Tinta negra y papel crema (como la edición española; el lomo de la cubierta está calculado para papel crema) |
-| Tamaño | 5,5 × 8,5 in (13,97 × 21,59 cm) |
+| Tamaño | 5,5 × 8,5 in (13,97 × 21,59 cm); el interior tiene 209 páginas |
 | Sangrado | Sin sangrado |
 | Acabado de la cubierta | Mate (como la edición española) ⚠ |
 | Revisión del archivo | Abrir la «Vista previa» de KDP y mirar: español a la izquierda, alemán a la derecha |
