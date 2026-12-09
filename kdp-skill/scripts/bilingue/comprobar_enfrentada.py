@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
+import io
 import re
 import sys
 
 from pypdf import PdfReader
+
+
+def _leer(pdf: str) -> PdfReader:
+    """Lee el PDF entero en memoria para no dejar el fichero abierto (en Windows lo bloquearía)."""
+    with open(pdf, "rb") as f:
+        return PdfReader(io.BytesIO(f.read()))
 
 
 _DESTINO = re.compile(r"^(?P<base>.+)-(?P<lado>es|de)-(?P<trozo>\d+)$")
@@ -18,7 +25,7 @@ def _pagina(reader: PdfReader, destino) -> int:
 
 def comprobar(pdf: str) -> list[str]:
     """Devuelve una lista de errores; una pareja de destinos produce como máximo uno."""
-    reader = PdfReader(pdf)
+    reader = _leer(pdf)
     destinos = reader.named_destinations
     parejas: dict[tuple[str, int], dict[str, object]] = {}
     for nombre, destino in destinos.items():
@@ -67,7 +74,7 @@ def main(argv: list[str]) -> int:
     if errores:
         print("\n".join(errores))
         return 1
-    reader = PdfReader(argv[1])
+    reader = _leer(argv[1])
     parejas = sum(1 for nombre in reader.named_destinations if _DESTINO.fullmatch(nombre)
                   and nombre.endswith("-es-0"))
     print(f"OK {parejas} parejas")

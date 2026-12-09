@@ -143,6 +143,19 @@ class MaquetaEnfrentadaTests(unittest.TestCase):
             self.assertEqual(len(errores), 1)
             self.assertIn("x-es-0", errores[0])
 
+    def test_glosario_con_todas_las_entradas(self):
+        libro = libro_sintetico()
+        libro["glosario"] = [{"n": i, "termino": f"termino{i}", "de": "Erklärung " * 30} for i in range(1, 41)]
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "ilustracion.png").write_bytes(PNG_10X10)
+            pdf = Path(tmp) / "interior.pdf"
+            maquetar(libro, tmp, str(pdf))
+            with open(pdf, "rb") as f:
+                texto = "".join(p.extract_text() for p in PdfReader(f).pages)
+        self.assertEqual(texto.count("Glossar"), 1)
+        for i in (1, 20, 40):
+            self.assertIn(f"termino{i}", texto)
+
     def test_fuentes_incrustadas(self):
         with tempfile.TemporaryDirectory() as tmp:
             imagen = Path(tmp) / "ilustracion.png"

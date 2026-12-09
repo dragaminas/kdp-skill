@@ -315,41 +315,27 @@ def _glosario_parrafos(libro: dict) -> list[Paragraph]:
 
 def _dibujar_flujo_glosario(pdf: canvas.Canvas, page_number: int,
                             items: list[Paragraph]) -> tuple[int, list[Paragraph]]:
+    """Dibuja en la página actual lo que quepa; devuelve lo que pasa a la siguiente."""
     y = TEXT_TOP
     x = _pagina_x(page_number)
     while items:
-        parrafo = items[0]
-        resultado = _fit(parrafo, TEXT_WIDTH, y - TEXT_BOTTOM)
+        resultado = _fit(items[0], TEXT_WIDTH, y - TEXT_BOTTOM)
         if resultado is None:
             break
         primero, resto, alto = resultado
         primero.drawOn(pdf, x, y - alto)
         y -= alto + PARAGRAPH_GAP
-        items = resto
-        if not items:
+        items = list(resto) + items[1:]
+        if resto:
             break
     return page_number, items
 
 
 def _anadir_glosario(pdf: canvas.Canvas, page_number: int, libro: dict) -> int:
-    items = _glosario_parrafos(libro)
-    if not items:
-        return page_number
+    """El glosario va a una columna corrida, sin enfrentamiento, en las páginas que haga falta."""
+    restantes = _glosario_parrafos(libro)
     _dibujar_numero(pdf)
-    _, restantes = _dibujar_flujo_glosario(pdf, page_number, list(items))
-    if restantes:
-        while restantes:
-            pdf.showPage()
-            page_number += 1
-            _dibujar_numero(pdf)
-            _, restantes = _dibujar_flujo_glosario(pdf, page_number, restantes)
-        return page_number
-
-    # El glosario se ofrece también en la página enfrentada, sin destinos ni alineación.
-    pdf.showPage()
-    page_number += 1
-    _dibujar_numero(pdf)
-    _, restantes = _dibujar_flujo_glosario(pdf, page_number, list(items))
+    _, restantes = _dibujar_flujo_glosario(pdf, page_number, restantes)
     while restantes:
         pdf.showPage()
         page_number += 1

@@ -324,6 +324,7 @@ def exportar(
             f"--export-filename={pdf}",
         ],
         check=True,
+        timeout=600,
     )
     raiz = ET.fromstring(svg_texto)
     viewbox = [float(parte) for parte in raiz.get("viewBox", "0 0 0 0").split()]
@@ -340,6 +341,7 @@ def exportar(
             "--export-height=2560",
         ],
         check=True,
+        timeout=600,
     )
     from PIL import Image
 
