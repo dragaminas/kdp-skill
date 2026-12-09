@@ -327,13 +327,14 @@ def exportar(
     )
     raiz = ET.fromstring(svg_texto)
     viewbox = [float(parte) for parte in raiz.get("viewBox", "0 0 0 0").split()]
-    x0 = viewbox[2] - 5.625
-    x1 = viewbox[2]
+    # Portada sin sangrado. --export-area va en px (96 por pulgada), no en unidades del viewBox.
+    x0, x1 = (viewbox[2] - 5.625) * 96, (viewbox[2] - 0.125) * 96
+    y0, y1 = 0.125 * 96, 8.625 * 96
     subprocess.run(
         [
             inkscape,
             str(svg),
-            f"--export-area={_numero(x0)}:0:{_numero(x1)}:8.75",
+            f"--export-area={_numero(x0)}:{_numero(y0)}:{_numero(x1)}:{_numero(y1)}",
             "--export-type=png",
             f"--export-filename={png}",
             "--export-height=2560",
