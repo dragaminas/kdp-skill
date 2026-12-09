@@ -1,5 +1,7 @@
 # Edición bilingüe español-alemán de «El rompedor de burbujas»: plan de implementación
 
+> **Sustituido** (2026-12-09, en el PC) por `kdp-skill-3-edicion-bilingue.md`: el texto fuente es el ebook publicado (`Libro-Kindle-XIX-final.epub`) y la maqueta enfrentada se hace con reportlab (en el PC no hay LaTeX). Se conserva como referencia.
+
 > **Para agentes:** usar superpowers:subagent-driven-development o superpowers:executing-plans, tarea a tarea. **Se ejecuta en el PC de Eric** (`necesita:pc`): allí están el texto fuente y las herramientas. Este VPS no tiene ni lo uno ni lo otro (ver «Por qué en el PC»).
 
 **Objetivo:** interior enfrentado (PDF), ebook con párrafos alternos (EPUB), glosario, cubierta bilingüe y hoja de campos de KDP, a partir de una traducción revisada y leída por un nativo.
