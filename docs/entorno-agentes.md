@@ -3,7 +3,7 @@
 Los agentes del ciclo **no pueden leer el Gmail de Eric**. No es un fallo del entorno: Eric lo decidió el
 2026-12-02 («¿Se quita la lectura de Gmail también a los demás agentes del ciclo? — Sí, a todos; se conserva
 solo dejar borradores donde haga falta», `estado-mayor/decisiones.md`). Por eso el conector de Gmail no ofrece
-`search_threads`, `get_thread`, `list_drafts`, `search_messages` ni `list_labels`, y no hay que pedir que se
+`search_threads`, `get_thread`, `list_drafts` ni `search_messages`, y no hay que pedir que se
 repongan ni abrir tickets de entorno por su falta.
 
 ## Qué sí se puede hacer
