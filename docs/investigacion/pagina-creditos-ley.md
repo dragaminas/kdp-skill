@@ -120,7 +120,7 @@ Impresión bajo demanda: Amazon (KDP).
 ### 7.3 Alemán, con dirección
 
 ```
-Der Blasenbrecher [título alemán por confirmar]
+Der Blasenbrecher
 © 2026 Eric Cordero. Alle Rechte vorbehalten.
 
 Erste Auflage, 2026.
@@ -142,7 +142,7 @@ Druck: Print-on-Demand durch Amazon (KDP).
 
 ### 7.5 Edición bilingüe
 
-Un bloque en cada idioma en la misma página (7.1 y 7.3), ISBN propio y «Edición bilingüe español-alemán / Zweisprachige Ausgabe Spanisch-Deutsch, 2026».
+Un bloque en cada idioma en la misma página (7.1 y 7.3), ISBN propio (aún sin asignar: se obtiene en KDP al crear la edición, ver docs/bilingue-de/hoja-kdp.md) y «Edición bilingüe español-alemán / Zweisprachige Ausgabe Spanisch-Deutsch, 2026».
 
 ### 7.6 Ebook
 

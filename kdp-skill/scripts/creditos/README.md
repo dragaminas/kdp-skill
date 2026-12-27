@@ -15,16 +15,16 @@ cd "kdp-skill/scripts/creditos"
 K="../../../obras/El rompedor de burbujas/KDP-preparacion"
 mkdir -p "$K/creditos-2026-12"
 
-python pdf_creditos.py "$K/Interior-impreso-XIX-final.pdf" "$K/creditos-2026-12/Interior-impreso-XIX-creditos.pdf" --idioma es --fuente C:/Windows/Fonts/LinLibertine_R_G.ttf
+python pdf_creditos.py "$K/Interior-impreso-XIX-final.pdf" "$K/creditos-2026-12/Interior-impreso-XIX-creditos.pdf" --idiomas es --fuente C:/Windows/Fonts/LinLibertine_R_G.ttf
 python epub_creditos.py "$K/Libro-Kindle-capitulos-revisados-XIX.epub" "$K/creditos-2026-12/Libro-Kindle-XIX-creditos.epub" --idiomas es
 python cubierta_lomo.py "$K/../cubierta-106-300ppp.svg" "$K/creditos-2026-12/cubierta-108-300ppp.svg" --paginas 108 --paginas-antes 106
 ```
 
-Edición bilingüe (`bilingue-de/`; ajusta los nombres reales de los ficheros):
+Edición bilingüe (`bilingue-de/`; ajusta los nombres reales de los ficheros). La bilingüe tiene ISBN propio: pásalo con `--isbn` al generarla (el valor por defecto, 9798149232673, es el de la edición en español). También hay `--edicion`, `--sello` y `--anio`.
 
 ```
-python pdf_creditos.py "$K/bilingue-de/<interior>.pdf" "$K/creditos-2026-12/<interior>-creditos.pdf" --idioma de --fuente C:/Windows/Fonts/LinLibertine_R_G.ttf
-python epub_creditos.py "$K/bilingue-de/<libro>.epub" "$K/creditos-2026-12/<libro>-creditos.epub" --idiomas es,de
+python pdf_creditos.py "$K/bilingue-de/<interior>.pdf" "$K/creditos-2026-12/<interior>-creditos.pdf" --idiomas es,de --isbn <ISBN-bilingue> --fuente C:/Windows/Fonts/LinLibertine_R_G.ttf
+python epub_creditos.py "$K/bilingue-de/<libro>.epub" "$K/creditos-2026-12/<libro>-creditos.epub" --idiomas es,de --isbn <ISBN-bilingue>
 ```
 
-Si el EPUB no detecta bien la página de título, añade `--tras-idref <id del spine>`. Comprueba siempre el resultado en Kindle Previewer y el PDF en el Previewer de KDP antes de subirlo.
+Si el EPUB no detecta bien la página de título (se prefiere `epub:type="titlepage"`, luego el título en el texto del `<body>`), añade `--tras-idref <id del spine>`. Comprueba siempre el resultado en Kindle Previewer y el PDF en el Previewer de KDP antes de subirlo.

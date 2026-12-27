@@ -109,3 +109,65 @@ def test_entrada_no_se_modifica(epub, tmp_path):
     antes = hashlib.sha256(epub.read_bytes()).hexdigest()
     insertar_creditos(str(epub), str(tmp_path / "out.epub"), LINEAS)
     assert hashlib.sha256(epub.read_bytes()).hexdigest() == antes
+
+
+def _epub_ruta(tmp_path, opf, ficheros, nombre="x.epub"):
+    ruta = tmp_path / nombre
+    with zipfile.ZipFile(ruta, "w") as z:
+        z.writestr(zipfile.ZipInfo("mimetype"), "application/epub+zip")
+        z.writestr("META-INF/container.xml", CONTAINER, zipfile.ZIP_DEFLATED)
+        z.writestr("OEBPS/content.opf", opf, zipfile.ZIP_DEFLATED)
+        for n, d in ficheros.items():
+            z.writestr(n, d, zipfile.ZIP_DEFLATED)
+    return ruta
+
+
+def test_cubierta_con_titulo_en_head_no_cuenta(tmp_path):
+    opf = OPF.replace('href="portada.xhtml"', 'href="cover.xhtml"').replace('"titulo.xhtml"', '"title.xhtml"').replace(
+        'href="cap1.xhtml"', 'href="text/cap1.xhtml"')
+    cover = b'<html xmlns="http://www.w3.org/1999/xhtml"><head><title>El rompedor de burbujas</title></head><body><img src="c.jpg"/></body></html>'
+    title = _xhtml("El Rompedor de Burbujas")
+    ruta = _epub_ruta(tmp_path, opf, {
+        "OEBPS/cover.xhtml": cover, "OEBPS/title.xhtml": title,
+        "OEBPS/text/cap1.xhtml": _xhtml("Capítulo I"), "OEBPS/nav.xhtml": _xhtml("Índice")})
+    out = tmp_path / "o.epub"
+    # id "portada" ya no contiene "cover": solo el cuerpo evita elegir la cubierta
+    assert insertar_creditos(str(ruta), str(out), LINEAS) == "titulo"
+    with zipfile.ZipFile(out) as z:
+        assert _spine(z) == ["portada", "titulo", "creditos", "cap1"]
+
+
+def test_prefiere_epub_type_titlepage(tmp_path):
+    tp = b'<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><body><section epub:type="titlepage"><p>Otra cosa</p></section></body></html>'
+    opf = OPF.replace("</spine>", "</spine>")
+    ruta = _epub_ruta(tmp_path, opf, {
+        "OEBPS/portada.xhtml": _xhtml("Portada"), "OEBPS/titulo.xhtml": _xhtml("El Rompedor de Burbujas"),
+        "OEBPS/cap1.xhtml": tp, "OEBPS/nav.xhtml": _xhtml("x")})
+    assert insertar_creditos(str(ruta), str(tmp_path / "o.epub"), LINEAS) == "cap1"
+
+
+def test_lang_en_html_y_bloques(epub, tmp_path):
+    out = tmp_path / "o.epub"
+    insertar_creditos(str(epub), str(out), LINEAS, idiomas=["es", "de"])
+    with zipfile.ZipFile(out) as z:
+        c = z.read("OEBPS/creditos.xhtml").decode()
+    assert '<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">' in c
+    assert '<div class="creditos" lang="de" xml:lang="de">' in c
+    assert c.count('lang="es"') == 4  # html + bloque, lang y xml:lang
+
+
+def test_opf_con_prefijo(tmp_path):
+    opf = (OPF.replace("<package xmlns=", "<opf:package xmlns:opf=").replace("</package>", "</opf:package>")
+           .replace("<manifest>", "<opf:manifest>").replace("</manifest>", "</opf:manifest>")
+           .replace("<spine>", "<opf:spine>").replace("</spine>", "</opf:spine>")
+           .replace("<item ", "<opf:item ").replace("<itemref ", "<opf:itemref "))
+    opf = opf.replace('<metadata xmlns:dc', '<opf:metadata xmlns:dc').replace("</metadata>", "</opf:metadata>")
+    ruta = _epub_ruta(tmp_path, opf, {
+        "OEBPS/portada.xhtml": _xhtml("Portada"), "OEBPS/titulo.xhtml": _xhtml("El Rompedor de Burbujas"),
+        "OEBPS/cap1.xhtml": _xhtml("x"), "OEBPS/nav.xhtml": _xhtml("x")})
+    out = tmp_path / "o.epub"
+    insertar_creditos(str(ruta), str(out), LINEAS)
+    with zipfile.ZipFile(out) as z:
+        texto = z.read("OEBPS/content.opf").decode()
+        assert '<opf:item id="creditos"' in texto and '<opf:itemref idref="creditos"/>' in texto
+        assert _spine(z) == ["portada", "titulo", "creditos", "cap1"]

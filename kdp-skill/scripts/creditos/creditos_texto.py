@@ -41,3 +41,18 @@ def texto_creditos(
     if direccion:
         lineas.append(direccion)
     return lineas
+
+
+def anadir_argumentos(parser) -> None:
+    """Opciones comunes de las CLI (EPUB y PDF); por defecto, los de texto_creditos."""
+    parser.add_argument("--isbn", default="9798149232673")
+    parser.add_argument("--edicion", default="Primera edición")
+    parser.add_argument("--sello", default="Independently published")
+    parser.add_argument("--anio", type=int, default=2026)
+    parser.add_argument("--direccion", default=None)
+
+
+def lineas_desde_args(idioma: str, a) -> list[str]:
+    return texto_creditos(
+        idioma, anio=a.anio, isbn=a.isbn, edicion=a.edicion, sello=a.sello, direccion=a.direccion
+    )

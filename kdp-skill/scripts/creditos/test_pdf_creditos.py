@@ -70,3 +70,14 @@ def test_errores(pdf106, tmp_path):
         insertar_creditos_pdf(str(pdf106), str(tmp_path / "o.pdf"), ["x"], tras_pagina=500, fuente=FUENTE)
     with pytest.raises(FileNotFoundError):
         insertar_creditos_pdf(str(pdf106), str(tmp_path / "o.pdf"), ["x"], fuente="/no/existe.ttf")
+
+
+def test_dos_idiomas_en_la_misma_pagina(pdf106, tmp_path):
+    from pdf_creditos import main
+
+    out = tmp_path / "o.pdf"
+    main([str(pdf106), str(out), "--idiomas", "es,de", "--isbn", "111", "--anio", "2027", "--fuente", FUENTE])
+    t = _textos(out)[1]
+    assert "© 2027 Eric Cordero" in t and "ISBN: 111" in t
+    assert "Todos los derechos reservados" in t and "Alle Rechte vorbehalten" in t
+    assert len(PdfReader(str(out)).pages) == 108

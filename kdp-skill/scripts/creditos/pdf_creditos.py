@@ -60,6 +60,16 @@ def _pagina_creditos(ancho: float, alto: float, lineas: list[str], fuente: str, 
     return PdfReader(buf).pages[0]
 
 
+def unir_bloques(bloques: list[list[str]]) -> list[str]:
+    """Concatena bloques de idiomas separándolos con dos líneas en blanco."""
+    lineas: list[str] = []
+    for i, bloque in enumerate(bloques):
+        if i:
+            lineas.extend(["", ""])
+        lineas.extend(bloque)
+    return lineas
+
+
 def insertar_creditos_pdf(
     pdf_in: str,
     pdf_out: str,
@@ -94,18 +104,18 @@ def insertar_creditos_pdf(
 
 
 def main(argv: list[str] | None = None) -> None:
-    from creditos_texto import texto_creditos
+    from creditos_texto import anadir_argumentos, lineas_desde_args
 
     p = argparse.ArgumentParser(description="Inserta la página de créditos en un PDF")
     p.add_argument("pdf_in")
     p.add_argument("pdf_out")
-    p.add_argument("--idioma", default="es")
+    p.add_argument("--idiomas", default="es", help="códigos separados por comas, p. ej. es,de")
     p.add_argument("--tras-pagina", type=int, default=1)
     p.add_argument("--paginas-extra", type=int, default=2)
     p.add_argument("--fuente", default=None, help="ruta a un TTF con ©/ü/ß")
-    p.add_argument("--direccion", default=None)
+    anadir_argumentos(p)
     a = p.parse_args(argv)
-    lineas = texto_creditos(a.idioma, direccion=a.direccion)
+    lineas = unir_bloques([lineas_desde_args(i.strip(), a) for i in a.idiomas.split(",")])
     total = insertar_creditos_pdf(a.pdf_in, a.pdf_out, lineas, a.tras_pagina, a.paginas_extra, a.fuente)
     print(f"{a.pdf_out}: {total} páginas")
 

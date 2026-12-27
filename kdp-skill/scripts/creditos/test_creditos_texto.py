@@ -34,3 +34,15 @@ def test_parametros():
 def test_idioma_desconocido():
     with pytest.raises(ValueError):
         texto_creditos("fr")
+
+
+def test_cli_args():
+    import argparse
+
+    from creditos_texto import anadir_argumentos, lineas_desde_args
+
+    p = argparse.ArgumentParser()
+    anadir_argumentos(p)
+    a = p.parse_args(["--isbn", "123", "--edicion", "Segunda edición", "--sello", "S", "--anio", "2030"])
+    assert lineas_desde_args("es", a) == texto_creditos("es", anio=2030, isbn="123", edicion="Segunda edición", sello="S")
+    assert lineas_desde_args("de", p.parse_args([])) == texto_creditos("de")
