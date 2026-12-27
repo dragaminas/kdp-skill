@@ -2,8 +2,9 @@ import hashlib
 from xml.etree import ElementTree as ET
 
 import pytest
+import pymupdf as fitz
 
-from cubierta_lomo import ajustar_svg, ancho_cubierta
+from cubierta_lomo import ajustar_svg, ancho_cubierta, comprobar_pdf, exportar_pdf
 
 SVG_NS = "http://www.w3.org/2000/svg"
 NS = {"s": SVG_NS}
@@ -68,3 +69,48 @@ def test_svg_que_no_es_de_106(svg106, tmp_path):
     otro.write_text(SVG.replace("11.515", "11.9"), encoding="utf-8")
     with pytest.raises(ValueError):
         ajustar_svg(str(otro), str(tmp_path / "o.svg"), 108)
+
+
+def _pdf(ruta, ancho_pt, alto_pt=630.0, texto=None):
+    d = fitz.open()
+    p = d.new_page(width=ancho_pt, height=alto_pt)
+    if texto:
+        p.insert_text((72, 72), texto)
+    d.save(ruta)
+    d.close()
+
+
+def test_comprobar_pdf_de_108(tmp_path):
+    _pdf(tmp_path / "c.pdf", 11.52 * 72)
+    assert comprobar_pdf(str(tmp_path / "c.pdf"), 108) == []
+
+
+def test_comprobar_pdf_con_otro_numero_de_paginas(tmp_path):
+    _pdf(tmp_path / "c.pdf", 11.515 * 72)
+    assert comprobar_pdf(str(tmp_path / "c.pdf"), 108) != []
+
+
+def test_comprobar_pdf_con_texto_sin_trazar(tmp_path):
+    _pdf(tmp_path / "c.pdf", 11.52 * 72, texto="Eric Cordero")
+    assert any("texto" in f for f in comprobar_pdf(str(tmp_path / "c.pdf"), 108))
+
+
+def test_comprobar_pdf_imagen_de_baja_resolucion(tmp_path):
+    ruta = tmp_path / "c.pdf"
+    d = fitz.open()
+    p = d.new_page(width=11.52 * 72, height=630.0)
+    pixmap = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, 100, 100))
+    pixmap.clear_with(128)
+    p.insert_image(fitz.Rect(72, 72, 216, 216), pixmap=pixmap)
+    d.save(ruta)
+    d.close()
+    assert any("ppp" in f for f in comprobar_pdf(str(ruta), 108))
+
+
+def test_exportar_pdf_no_sobrescribe_y_avisa_si_falta_inkscape(tmp_path):
+    (tmp_path / "ya.pdf").write_bytes(b"x")
+    with pytest.raises(FileExistsError):
+        exportar_pdf("c.svg", str(tmp_path / "ya.pdf"))
+    with pytest.raises(FileNotFoundError):
+        exportar_pdf("c.svg", str(tmp_path / "n.pdf"),
+                     inkscape=str(tmp_path / "no-inkscape.exe"))

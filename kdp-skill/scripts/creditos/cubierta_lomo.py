@@ -7,12 +7,13 @@ id="rect3"); la portada y sus textos se desplazan +delta; el texto del lomo
 (id="text11-6") se desplaza delta/2 para seguir centrado.
 """
 
-from __future__ import annotations
-
 import argparse
+import subprocess
 import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
+
+import pymupdf as fitz
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bilingue"))
 from cubierta_bilingue import (  # noqa: E402
@@ -81,16 +82,100 @@ def ajustar_svg(
     return ancho
 
 
-def main(argv: list[str] | None = None) -> None:
+def exportar_pdf(
+    svg: str,
+    pdf: str,
+    inkscape: str = "C:/Program Files/Inkscape/bin/inkscape.exe",
+) -> None:
+    """Exporta un SVG a PDF con Inkscape sin sobrescribir la salida."""
+    if Path(pdf).exists():
+        raise FileExistsError(pdf)
+    if not Path(inkscape).exists():
+        raise FileNotFoundError(inkscape)
+    subprocess.run(
+        [
+            inkscape,
+            svg,
+            "--export-type=pdf",
+            "--export-text-to-path",
+            f"--export-filename={pdf}",
+        ],
+        check=True,
+        timeout=600,
+    )
+
+
+def comprobar_pdf(
+    pdf: str,
+    paginas: int,
+    papel: str = "crema",
+    ppp_minimo: float = 300.0,
+) -> list[str]:
+    """Comprueba tamaño, resolución de imágenes y ausencia de texto extraíble."""
+    fallos: list[str] = []
+    documento = fitz.open(pdf)
+    try:
+        if len(documento) != 1:
+            fallos.append("el PDF debe tener una sola página")
+            return fallos
+
+        pagina = documento[0]
+        ancho_esperado = ancho_cubierta(paginas, papel=papel) * 72
+        if abs(pagina.rect.width - ancho_esperado) > 0.05:
+            fallos.append(
+                f"ancho incorrecto: {pagina.rect.width:.2f} pt; "
+                f"se esperaban {ancho_esperado:.2f} pt"
+            )
+        if abs(pagina.rect.height - 630.0) > 0.05:
+            fallos.append(
+                f"alto incorrecto: {pagina.rect.height:.2f} pt; se esperaban 630.00 pt"
+            )
+        if pagina.get_text().strip():
+            fallos.append("el PDF contiene texto extraíble")
+
+        for imagen in pagina.get_image_info(xrefs=True):
+            if imagen.get("xref", 0) == 0:
+                continue
+            x0, y0, x1, y1 = imagen["bbox"]
+            ancho_pulgadas = (x1 - x0) / 72
+            alto_pulgadas = (y1 - y0) / 72
+            ppp_x = imagen["width"] / ancho_pulgadas if ancho_pulgadas > 0 else 0
+            ppp_y = imagen["height"] / alto_pulgadas if alto_pulgadas > 0 else 0
+            if ppp_x < ppp_minimo or ppp_y < ppp_minimo:
+                fallos.append(
+                    f"imagen xref {imagen['xref']} por debajo de {ppp_minimo:g} ppp: "
+                    f"{ppp_x:.1f} × {ppp_y:.1f} ppp"
+                )
+        return fallos
+    finally:
+        documento.close()
+
+
+def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("svg_in")
     p.add_argument("svg_out")
     p.add_argument("--paginas", type=int, required=True, help="páginas nuevas")
     p.add_argument("--paginas-antes", type=int, default=106)
     p.add_argument("--papel", default="crema", choices=sorted(LOMO_POR_PAGINA))
+    p.add_argument("--pdf", help="PDF de cubierta que se exportará y comprobará")
+    p.add_argument("--inkscape", default="C:/Program Files/Inkscape/bin/inkscape.exe")
     a = p.parse_args(argv)
-    print(f"ancho nuevo: {ajustar_svg(a.svg_in, a.svg_out, a.paginas, a.paginas_antes, a.papel)} in")
+    ajustar_svg(a.svg_in, a.svg_out, a.paginas, a.paginas_antes, a.papel)
+    if a.pdf:
+        exportar_pdf(a.svg_out, a.pdf, a.inkscape)
+        fallos = comprobar_pdf(a.pdf, a.paginas, a.papel)
+        if fallos:
+            for fallo in fallos:
+                print(fallo)
+            return 1
+        print("OK cubierta_lomo")
+        return 0
+    print(f"ancho nuevo: {ancho_cubierta(a.paginas, papel=a.papel)} in")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
+
+
