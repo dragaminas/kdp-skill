@@ -148,8 +148,27 @@ Un bloque en cada idioma en la misma página (7.1 y 7.3), ISBN propio (aún sin 
 
 El mismo texto sin la línea de impresión y con «Ebook». Añadir correo de contacto (§ 5 DDG según e-recht24; no verificado en la ley).
 
+## 8. Segunda pasada (2026-12-27, tarde)
+
+Dos búsquedas más, con fuentes primarias donde se pudo. Detalle en `docs/planes/investigacion/datos-kdp-skill-14/` (`alemania-ue.md` y `espana-kdp.md`). Confirman lo de arriba y añaden esto:
+
+| Punto | Qué añade | Certeza | Fuente |
+|---|---|---|---|
+| Ley de prensa, texto tipo | § 8(1) LPG NRW: «Auf jedem im Geltungsbereich dieses Gesetzes erscheinenden Druckwerk müssen Name oder Firma und Anschrift des Druckers und des Verlegers, beim Selbstverlag des Verfassers oder des Herausgebers genannt sein» | leído en la fuente oficial | [recht.nrw.de](https://recht.nrw.de/system/files/pdf/state-law-and-regulations/2004/07/12/a6ec68/2021-05-18-pressegesetz-fuer-das-land-nordrhein-we.pdf) |
+| Multas por faltar el Impressum | hasta 5.000 € en NRW y Baden-Württemberg; hasta 25.000 € en Brandeburgo | leído (BW en copia no oficial) | misma fuente; [BW § 8](https://gesetze.co/BW/PresseG_BW/8) |
+| Seguridad de productos (Reglamento UE 2023/988, art. 9.6) | el fabricante pone nombre, dirección postal **y correo electrónico** en el producto. Es fabricante quien lo comercializa con su nombre (art. 13.1). Lectura prudente: Eric, en el libro impreso | texto leído; quién es fabricante con KDP, sin fuente oficial de Amazon | [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2023/988/oj) |
+| Seguridad de productos, ebook | un fichero no es un «objeto» (art. 3): no parece aplicar | razonado | misma fuente |
+| Depósito en la DNB, multa | hasta 10.000 € (§ 19 DNBG). Los formularios en línea están cerrados del 16-12-2026 al 4-1-2027 aprox. | leído | [§ 19 DNBG](https://www.gesetze-im-internet.de/dnbg/__19.html) |
+| Dónde va la página | KDP: primera página izquierda tras la portada, sin número de página | leído | [KDP](https://kdp.amazon.com/en_US/help/topic/GDDYZG2C7RVF5N9J) |
+| ISBN en la página | opcional; si se pone, debe coincidir con el del libro | leído | [KDP](https://kdp.amazon.com/en_US/help/topic/G201834230) |
+| Cambiar de 106 a 108 páginas | no exige edición ni ISBN nuevos (el umbral es más del 10 %); la revisión tarda hasta 72 h | leído | [KDP](https://kdp.amazon.com/en_US/help/topic/GW7J4WEKBVU25YEC) |
+| Depósito legal español | desde 2023 incluye la impresión bajo demanda, pero solo obliga al editor domiciliado en España o, si no, al impresor establecido allí (arts. 4.3.d y 6) | leído | [BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2011-13114) |
+
+**Qué cambia en la recomendación:** el libro impreso lleva nombre, dirección postal y un correo de contacto de Eric, y una línea de imprenta («Impresión bajo demanda: Amazon»). En el ebook se pone lo mismo, por prudencia. La dirección y el correo los decide Eric.
+
 ## Lo no verificado
 
+- Quién es el fabricante según Amazon a efectos del Reglamento de seguridad de productos (una fuente secundaria dice que Amazon añade «Printed by Amazon on behalf of the author» con sus datos de contacto en la UE).
 - Aplicación real de la Ley 14/1966 art. 11 a libros actuales.
 - Qué Land aplica a un libro vendido en toda Alemania.
 - Texto literal de las leyes de Berlín y BW leído de copias no oficiales (lexaris, dejure); Baviera sí de gesetze-bayern.de.
@@ -157,7 +176,7 @@ El mismo texto sin la línea de impresión y con «Ebook». Añadir correo de co
 - Servicios de Impressum concretos y su validez.
 - Dónde imprime Amazon cada ejemplar.
 - Formulación exacta de la línea de impresión en KDP.
-- GPSR.
+- (El Reglamento de seguridad de productos se miró en la segunda pasada, sección 8.)
 
 ## Fuentes
 
