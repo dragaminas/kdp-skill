@@ -7,7 +7,8 @@ from reportlab.pdfgen import canvas
 from creditos_texto import texto_creditos
 from pdf_creditos import insertar_creditos_pdf
 
-FUENTE = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
+import os
+FUENTE = next(f for f in ("/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf", "C:/Windows/Fonts/LinLibertine_R_G.ttf", "C:/Windows/Fonts/arial.ttf") if os.path.isfile(f))
 
 
 @pytest.fixture

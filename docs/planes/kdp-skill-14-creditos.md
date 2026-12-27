@@ -10,6 +10,19 @@
 
 **Especificación:** el ticket dragaminas/kdp-skill#14. Investigación: `docs/planes/investigacion/kdp-skill-14.md`.
 
+## Punto de partida: lo que dejó el intento anterior (commits b495f98 y 2355940)
+
+Un primer intento, sin acceso a los ficheros del libro, dejó en la rama el informe legal y cuatro módulos en `kdp-skill/scripts/creditos/`. Con los ficheros delante:
+
+| Módulo | Sirve para | No sirve para | Qué se hace |
+|---|---|---|---|
+| `creditos_texto.py` | texto por parámetros | texto aprobado literal, con dirección | se le añade `cargar_creditos` (tarea 1) |
+| `epub_creditos.py` | EPUB con el título en su propio fichero (la bilingüe: `c00`) | el EPUB español, de una sola sección: pondría los créditos al final del libro | se usa para la bilingüe; el español va en la tarea 2 |
+| `pdf_creditos.py` | PDF sin folio estampado | el interior real: cada página lleva su número estampado y quedaría 1, –, –, 2, 3… | se conserva; el interior va en la tarea 3 |
+| `cubierta_lomo.py` | SVG de 108 páginas (`ajustar_svg`) | exportar el PDF y medirlo | se le añade exportar y comprobar (tarea 4) |
+
+Tarea 0 (controlador): `test_pdf_creditos.py` usa una fuente de Linux y falla en el PC; se elige la primera que exista.
+
 ## Historias
 
 1. **Eric sabe qué debe llevar la página según la ley que le aplica.** Se demuestra: `docs/investigacion/pagina-de-creditos-ley.md`, con fuentes. (Controlador.)
@@ -26,7 +39,7 @@
 - El texto de la novela no sale del PC: ninguna herramienta en línea.
 - ISBN de la tapa blanda: `9798149232673`. Sello: `Independently published`. Papel crema: lomo = páginas × 0,0025 in.
 - Ficheros en UTF-8. El código de las pruebas se copia tal cual.
-- Pruebas: `cd kdp-skill/scripts/creditos && python -m unittest -v` (y `cd kdp-skill/scripts/bilingue && python -m unittest` en la tarea 5).
+- Pruebas: `cd kdp-skill/scripts/creditos && python -m pytest -q` (y `cd kdp-skill/scripts/bilingue && python -m unittest` en la tarea 5). Las pruebas nuevas son clases `unittest.TestCase`; pytest las recoge.
 - El implementador no hace commit ni push, no toca el plan ni ficheros fuera de su tarea, y ante una duda la escribe en su informe y para.
 - Informe obligatorio en `%TEMP%/kdp14/informe-tarea-<N>.md`: hora de inicio y fin, salida de las pruebas en rojo y en verde, ficheros cambiados, dudas.
 
@@ -50,14 +63,14 @@
 
 ### Tarea 1: texto de los créditos (historias 2, 3 y 5)
 
-**Ficheros:** crear `kdp-skill/scripts/creditos/texto_creditos.py` y `kdp-skill/scripts/creditos/test_texto_creditos.py`.
+**Ficheros:** modificar `kdp-skill/scripts/creditos/creditos_texto.py` (solo añadir; no cambiar lo que hay) y crear `kdp-skill/scripts/creditos/test_cargar_creditos.py` (`from creditos_texto import cargar_creditos`).
 
 **Interfaces:**
 - Produce: `cargar_creditos(ruta: str, variante: str) -> list[str]`. El JSON es `{"<variante>": ["párrafo", "", "párrafo", ...]}`; la cadena vacía es una línea en blanco. Variantes que se usarán: `rompedor-impreso`, `rompedor-ebook`, `bilingue-impreso`, `bilingue-ebook`.
 - Produce: `HUECOS = ("[", "]", "PENDIENTE", "TODO")`.
 - Errores (`ValueError`, con el nombre de la variante en el mensaje): la variante no está; no es una lista de cadenas; no tiene ningún párrafo con texto; algún párrafo contiene una cadena de `HUECOS`; empieza o acaba en cadena vacía.
 
-- [ ] **Paso 1: pruebas que fallan** (`test_texto_creditos.py`, clase `CargarCreditos`, JSON escrito en `tempfile.TemporaryDirectory()`):
+- [ ] **Paso 1: pruebas que fallan** (`test_cargar_creditos.py`, clase `CargarCreditos`, JSON escrito en `tempfile.TemporaryDirectory()`):
 
 ```python
 def test_devuelve_los_parrafos_de_la_variante(self):
@@ -87,13 +100,13 @@ def test_solo_lineas_en_blanco_o_blanco_en_los_extremos(self):
             cargar_creditos(self._json({"v": valor}), "v")
 ```
 
-- [ ] **Paso 2:** `cd kdp-skill/scripts/creditos && python -m unittest test_texto_creditos -v` → falla con `ModuleNotFoundError`.
+- [ ] **Paso 2:** `cd kdp-skill/scripts/creditos && python -m pytest -q test_cargar_creditos.py` → falla con `ImportError`.
 - [ ] **Paso 3:** implementar `cargar_creditos` (lee con `encoding="utf-8"`).
 - [ ] **Paso 4:** el mismo comando → `OK`, 5 pruebas.
 
 ### Tarea 2: créditos en el EPUB español (historia 2)
 
-**Ficheros:** crear `kdp-skill/scripts/creditos/creditos_epub.py` y `kdp-skill/scripts/creditos/test_creditos_epub.py`.
+**Ficheros:** crear `kdp-skill/scripts/creditos/epub_seccion_creditos.py` y `kdp-skill/scripts/creditos/test_epub_seccion_creditos.py`. No se toca `epub_creditos.py`.
 
 **Interfaces:**
 - Consume: `parrafos: list[str]` de la tarea 1.
@@ -104,9 +117,9 @@ def test_solo_lineas_en_blanco_o_blanco_en_los_extremos(self):
 - Errores `ValueError`: el ancla no aparece exactamente una vez; `SECCION` ya contiene `class="creditos"`; `epub_destino` ya existe (`FileExistsError`). Si hay error, no se escribe el destino.
 - Produce: `texto_plano(epub: str, sin_creditos: bool = False) -> str`: texto de `SECCION` sin etiquetas (`re.sub(r"<[^>]+>", "\n", …)`, `html.unescape`, líneas sin espacios sobrantes y sin líneas vacías, unidas con `\n`); con `sin_creditos=True` quita antes el `<div class="creditos">…</div>`.
 - Produce: `comprobar(epub_nuevo: str, epub_viejo: str, parrafos: list[str]) -> list[str]`: lista de fallos, vacía si todo cuadra. Comprueba: mismas entradas y mismo orden; todas iguales byte a byte salvo `SECCION`, `CSS` y `OPF`; `texto_plano(nuevo, sin_creditos=True) == texto_plano(viejo)`; en `texto_plano(nuevo)` los párrafos con texto aparecen seguidos, en orden, justo después de la línea del título y antes de la línea `I`; `SECCION` nuevo es XML bien formado (`xml.etree.ElementTree.fromstring`).
-- CLI: `python creditos_epub.py <origen.epub> <destino.epub> <creditos.json> <variante>` inserta, ejecuta `comprobar` e imprime `OK creditos_epub` o los fallos (y sale con código 1).
+- CLI: `python epub_seccion_creditos.py <origen.epub> <destino.epub> <creditos.json> <variante>` inserta, ejecuta `comprobar` e imprime `OK epub_seccion_creditos` o los fallos (y sale con código 1).
 
-- [ ] **Paso 1: pruebas que fallan** (`test_creditos_epub.py`). Un ayudante `_epub_sintetico(ruta)` escribe un EPUB con `mimetype`, `META-INF/container.xml`, `OPF` (con `<meta property="dcterms:modified">2026-12-05T16:31:57Z</meta>`), `CSS` (`.capitulo { page-break-before: always; }`), `SECCION` (`<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title></head><body>` + ancla + `<p class="para0 capitulo" id="cap-i"><span>I</span></p><p class="para1"><span>Papá no lloraba.</span></p></body></html>`) y `OEBPS/images/a.png` (bytes `b"\x89PNG-falso"`). `PARRAFOS = ["© 2026 Eric Cordero", "Todos los derechos reservados.", "", "ISBN (tapa blanda): 9798149232673", "Tom & Jerry <prueba>"]`.
+- [ ] **Paso 1: pruebas que fallan** (`test_epub_seccion_creditos.py`). Un ayudante `_epub_sintetico(ruta)` escribe un EPUB con `mimetype`, `META-INF/container.xml`, `OPF` (con `<meta property="dcterms:modified">2026-12-05T16:31:57Z</meta>`), `CSS` (`.capitulo { page-break-before: always; }`), `SECCION` (`<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title></head><body>` + ancla + `<p class="para0 capitulo" id="cap-i"><span>I</span></p><p class="para1"><span>Papá no lloraba.</span></p></body></html>`) y `OEBPS/images/a.png` (bytes `b"\x89PNG-falso"`). `PARRAFOS = ["© 2026 Eric Cordero", "Todos los derechos reservados.", "", "ISBN (tapa blanda): 9798149232673", "Tom & Jerry <prueba>"]`.
 
 ```python
 def test_los_creditos_van_justo_detras_del_titulo(self):
@@ -153,13 +166,13 @@ def test_comprobar_detecta_un_cambio_en_el_texto(self):
     self.assertNotEqual(comprobar(alterado, self.origen, PARRAFOS), [])
 ```
 
-- [ ] **Paso 2:** `cd kdp-skill/scripts/creditos && python -m unittest test_creditos_epub -v` → falla con `ModuleNotFoundError`.
+- [ ] **Paso 2:** `cd kdp-skill/scripts/creditos && python -m pytest -q test_epub_seccion_creditos.py` → falla con `ModuleNotFoundError`.
 - [ ] **Paso 3:** implementar. El orden de entradas sale de `ZipFile.namelist()` del origen.
 - [ ] **Paso 4:** el mismo comando → `OK`, 6 pruebas.
 
 ### Tarea 3: interior de 108 páginas (historia 3)
 
-**Ficheros:** crear `kdp-skill/scripts/creditos/creditos_interior.py` y `kdp-skill/scripts/creditos/test_creditos_interior.py`.
+**Ficheros:** crear `kdp-skill/scripts/creditos/interior_creditos.py` y `kdp-skill/scripts/creditos/test_interior_creditos.py`. No se toca `pdf_creditos.py`.
 
 **Interfaces:**
 - Consume: `parrafos: list[str]` de la tarea 1.
@@ -173,9 +186,9 @@ def test_comprobar_detecta_un_cambio_en_el_texto(self):
   - `salida` ya existe → `FileExistsError`. Se guarda con `garbage=4, deflate=True`.
 - Produce: `texto_sin_folio(pagina: "fitz.Page") -> str`: `pagina.get_text()` sin la última línea si esa línea es solo dígitos, con `strip()`.
 - Produce: `comprobar(nuevo_pdf: str, viejo_pdf: str, parrafos: list[str]) -> list[str]`: fallos, vacía si cuadra. Comprueba: páginas del nuevo = páginas del viejo + 2; todas de 396 × 612 pt; `texto_sin_folio` de la página 1 igual; para p de 2 a la última del viejo, `texto_sin_folio(nuevo[p+1]) == texto_sin_folio(viejo[p])` y el folio del nuevo es `str(p+1)`; en la página 2 del nuevo aparece cada párrafo con texto (comparando sin saltos de línea ni espacios repetidos) y no hay folio; la última página no tiene texto ni imágenes; las páginas del viejo sin texto (ilustraciones) tienen una imagen en el nuevo en p+1; todas las fuentes del nuevo están incrustadas (ninguna con extensión `n/a` en `get_fonts()`).
-- CLI: `python creditos_interior.py <KDP-preparacion> <salida.pdf> <creditos.json> <variante>`: usa `publicacion-tapa-blanda/Interior-capitulos-parrafo-XIX-final.pdf`, las ilustraciones de la ficha de hechos y compara con `publicacion-tapa-blanda/Interior-impreso-XIX-final.pdf`; imprime `PAGINAS 108` y `OK creditos_interior`, o los fallos (código 1).
+- CLI: `python interior_creditos.py <KDP-preparacion> <salida.pdf> <creditos.json> <variante>`: usa `publicacion-tapa-blanda/Interior-capitulos-parrafo-XIX-final.pdf`, las ilustraciones de la ficha de hechos y compara con `publicacion-tapa-blanda/Interior-impreso-XIX-final.pdf`; imprime `PAGINAS 108` y `OK interior_creditos`, o los fallos (código 1).
 
-- [ ] **Paso 1: pruebas que fallan** (`test_creditos_interior.py`). Ayudantes: `_base(ruta, n=6)` crea con PyMuPDF un PDF de n páginas de 396 × 612 con el texto `Página base k` en (54, 80) y su folio `k` en (196, 555), ambos con `C:/Windows/Fonts/arial.ttf`; `_png(ruta)` guarda un `fitz.Pixmap(fitz.csGRAY, fitz.IRect(0, 0, 40, 60))` con `clear_with(128)`; `_viejo(base, ilustraciones, ruta)` monta el «interior de antes» (sin créditos) con el mismo bucle de `montar-final.py`. Con base de 6 páginas e ilustración en la página 3 del interior de antes (7 páginas), el nuevo tiene 9.
+- [ ] **Paso 1: pruebas que fallan** (`test_interior_creditos.py`). Ayudantes: `_base(ruta, n=6)` crea con PyMuPDF un PDF de n páginas de 396 × 612 con el texto `Página base k` en (54, 80) y su folio `k` en (196, 555), ambos con `C:/Windows/Fonts/arial.ttf`; `_png(ruta)` guarda un `fitz.Pixmap(fitz.csGRAY, fitz.IRect(0, 0, 40, 60))` con `clear_with(128)`; `_viejo(base, ilustraciones, ruta)` monta el «interior de antes» (sin créditos) con el mismo bucle de `montar-final.py`. Con base de 6 páginas e ilustración en la página 3 del interior de antes (7 páginas), el nuevo tiene 9.
 
 ```python
 def test_paginas_y_orden(self):
@@ -229,69 +242,66 @@ def test_no_sobrescribe(self):
 
 `PARRAFOS = ["© 2026 Eric Cordero", "Todos los derechos reservados. Queda prohibida, salvo excepción prevista en la ley, cualquier forma de reproducción, distribución, comunicación pública o transformación de esta obra sin contar con la autorización escrita del titular de los derechos.", "", "ISBN: 9798149232673"]`.
 
-- [ ] **Paso 2:** `cd kdp-skill/scripts/creditos && python -m unittest test_creditos_interior -v` → falla con `ModuleNotFoundError`.
+- [ ] **Paso 2:** `cd kdp-skill/scripts/creditos && python -m pytest -q test_interior_creditos.py` → falla con `ModuleNotFoundError`.
 - [ ] **Paso 3:** implementar siguiendo el bucle de `montar-final.py` (está en la ficha de hechos; el fichero real, en `C:/Users/Eric/Documents/Repos/kdp-skill/obras/El rompedor de burbujas/KDP-preparacion/publicacion-tapa-blanda/montar-final.py`, solo lectura).
 - [ ] **Paso 4:** el mismo comando → `OK`, 7 pruebas.
 
-### Tarea 4: cubierta para otro número de páginas (historia 4)
+### Tarea 4: PDF de la cubierta de 108 páginas (historia 4)
 
-**Ficheros:** crear `kdp-skill/scripts/creditos/cubierta_paginas.py` y `kdp-skill/scripts/creditos/test_cubierta_paginas.py`.
+**Ficheros:** modificar `kdp-skill/scripts/creditos/cubierta_lomo.py` (solo añadir) y `kdp-skill/scripts/creditos/test_cubierta_lomo.py` (añadir pruebas con el estilo que ya tiene).
 
 **Interfaces:**
-- Consume de `kdp-skill/scripts/bilingue/cubierta_bilingue.py` (se importa añadiendo esa carpeta a `sys.path`): `lomo_pulgadas(paginas: int) -> float`, `_buscar_id`, `_envolver_portada(raiz, delta)`, `_numero(valor) -> str`.
-- Produce: `generar_svg_paginas(svg_origen: str, paginas: int) -> str`. Solo geometría, sin cambiar textos: `width` = `<11.25 + lomo>in` y `viewBox` `0 0 <ancho> 8.75`; `image1.x += delta` con `delta = lomo - 0.265`; `rect3`: `x=5.625`, `width=lomo`; `image1-0`: `x=5.275`, `width=lomo+0.7`; `_envolver_portada(raiz, delta)`; `text11-6` y sus `tspan`: `y = 5.625 + lomo/2 + 0.045`. Falta alguno de esos `id` → `ValueError` con el `id`. `paginas < 79` → `ValueError` (KDP no admite texto en el lomo).
-- Produce: `exportar_pdf(svg_texto: str, svg_salida: str, pdf_salida: str, inkscape: str = "C:/Program Files/Inkscape/bin/inkscape.exe") -> None`: escribe el SVG (UTF-8, `newline="\n"`) y llama a Inkscape con `--export-type=pdf --export-text-to-path --export-filename=<pdf>`, `check=True`, `timeout=600`. Si algún destino existe → `FileExistsError`.
-- Produce: `comprobar(pdf: str, paginas: int, ppp_minimo: float = 300.0) -> list[str]`: una página; ancho = (11.25 + paginas × 0.0025) × 72 pt y alto 630 pt, con tolerancia 0,05 pt; cada imagen de `get_image_info(xrefs=True)` con `xref != 0` tiene al menos `ppp_minimo` en los dos ejes (píxeles / pulgadas que ocupa); no hay texto extraíble.
-- CLI: `python cubierta_paginas.py <svg_origen> <paginas> <svg_salida> <pdf_salida>` → imprime `LOMO 0.27 ANCHO 11.52` y `OK cubierta_paginas`, o los fallos (código 1).
+- Consume: `ajustar_svg(svg_in, svg_out, paginas_nuevas, paginas_antes=106, papel="crema") -> float` y `ancho_cubierta(paginas, ...) -> float`, que ya existen.
+- Produce: `exportar_pdf(svg: str, pdf: str, inkscape: str = "C:/Program Files/Inkscape/bin/inkscape.exe") -> None`: llama a Inkscape con `--export-type=pdf --export-text-to-path --export-filename=<pdf>`, `check=True`, `timeout=600`. `pdf` ya existe → `FileExistsError`; no existe `inkscape` → `FileNotFoundError` con la ruta.
+- Produce: `comprobar_pdf(pdf: str, paginas: int, papel: str = "crema", ppp_minimo: float = 300.0) -> list[str]`: fallos, vacía si cuadra. Una sola página; ancho = `ancho_cubierta(paginas, papel=papel)` × 72 pt y alto 630 pt, con tolerancia 0,05 pt; cada imagen de `get_image_info(xrefs=True)` (PyMuPDF) con `xref != 0` tiene al menos `ppp_minimo` en los dos ejes (píxeles / pulgadas que ocupa en la página); no hay texto extraíble (va en trazos).
+- CLI: se añaden a `main` las opciones `--pdf <salida.pdf>` (exporta y comprueba; imprime `OK cubierta_lomo` o los fallos y sale con código 1) y `--inkscape <ruta>`.
 
-- [ ] **Paso 1: pruebas que fallan** (`test_cubierta_paginas.py`; el SVG sintético es `SVG_SINTETICO` de `bilingue/test_cubierta_bilingue.py`, copiado, con `x="-2.548" y="5.8025384"` en `text11-6` y en su `tspan`):
+- [ ] **Paso 1: pruebas que fallan**, añadidas a `test_cubierta_lomo.py`:
 
 ```python
-def test_108_paginas(self):
-    raiz = ET.fromstring(generar_svg_paginas(self.svg, 108))
-    self.assertEqual(raiz.get("width"), "11.52in")
-    self.assertEqual(raiz.get("viewBox"), "0 0 11.52 8.75")
-    self.assertAlmostEqual(float(raiz.find(".//*[@id='rect3']").get("width")), 0.27)
-    self.assertAlmostEqual(float(raiz.find(".//*[@id='image1']").get("x")), 5.8950061, places=4)
-    lomo = raiz.find(".//*[@id='text11-6']")
-    self.assertAlmostEqual(float(lomo.get("y")), 5.805, places=4)
-    self.assertEqual(lomo[0].text, "Texto del lomo")           # el texto no cambia
-    grupo = [g for g in raiz.iter(f"{{{SVG_NS}}}g") if g.get("transform") == "translate(0.005,0)"]
-    self.assertEqual(len(grupo), 1)
-    self.assertEqual(len(list(grupo[0])), 7)
+def _pdf(ruta, ancho_pt, alto_pt=630.0, texto=None):
+    import pymupdf as fitz
+    d = fitz.open(); p = d.new_page(width=ancho_pt, height=alto_pt)
+    if texto:
+        p.insert_text((72, 72), texto)
+    d.save(ruta)
 
-def test_106_paginas_deja_la_geometria_como_estaba(self):
-    raiz = ET.fromstring(generar_svg_paginas(self.svg, 106))
-    self.assertEqual(raiz.get("viewBox"), "0 0 11.515 8.75")
-    self.assertAlmostEqual(float(raiz.find(".//*[@id='image1']").get("x")), 5.8900061, places=4)
+def test_comprobar_pdf_de_108(tmp_path):
+    _pdf(tmp_path / "c.pdf", 11.52 * 72)
+    assert comprobar_pdf(str(tmp_path / "c.pdf"), 108) == []
 
-def test_falta_un_elemento(self):
-    # SVG sin text11-6
-    with self.assertRaisesRegex(ValueError, "text11-6"):
-        generar_svg_paginas(sin_lomo, 108)
+def test_comprobar_pdf_con_otro_numero_de_paginas(tmp_path):
+    _pdf(tmp_path / "c.pdf", 11.515 * 72)
+    assert comprobar_pdf(str(tmp_path / "c.pdf"), 108) != []
 
-def test_menos_de_79_paginas(self):
-    with self.assertRaises(ValueError):
-        generar_svg_paginas(self.svg, 78)
+def test_comprobar_pdf_con_texto_sin_trazar(tmp_path):
+    _pdf(tmp_path / "c.pdf", 11.52 * 72, texto="Eric Cordero")
+    assert any("texto" in f for f in comprobar_pdf(str(tmp_path / "c.pdf"), 108))
 
-def test_comprobar_mide_el_pdf(self):
-    # PDF de una página de 829.44 x 630 pt hecho con PyMuPDF, sin imágenes
-    self.assertEqual(comprobar(pdf_108, 108), [])
-    self.assertNotEqual(comprobar(pdf_108, 106), [])
+def test_comprobar_pdf_imagen_de_baja_resolucion(tmp_path):
+    # página de 11.52 in con una imagen de 100 x 100 px que ocupa 2 x 2 in (50 ppp)
+    ...
+    assert any("ppp" in f for f in comprobar_pdf(ruta, 108))
+
+def test_exportar_pdf_no_sobrescribe_y_avisa_si_falta_inkscape(tmp_path):
+    (tmp_path / "ya.pdf").write_bytes(b"x")
+    with pytest.raises(FileExistsError):
+        exportar_pdf("c.svg", str(tmp_path / "ya.pdf"))
+    with pytest.raises(FileNotFoundError):
+        exportar_pdf("c.svg", str(tmp_path / "n.pdf"), inkscape=str(tmp_path / "no-inkscape.exe"))
 ```
 
-- [ ] **Paso 2:** `cd kdp-skill/scripts/creditos && python -m unittest test_cubierta_paginas -v` → falla con `ModuleNotFoundError`.
+- [ ] **Paso 2:** `cd kdp-skill/scripts/creditos && python -m pytest -q test_cubierta_lomo.py` → fallan las 5 nuevas con `ImportError`.
 - [ ] **Paso 3:** implementar.
-- [ ] **Paso 4:** el mismo comando → `OK`, 5 pruebas.
+- [ ] **Paso 4:** el mismo comando → todas pasan (4 de antes + 5).
 
 ### Tarea 5: créditos en la edición bilingüe (historia 5)
 
-**Ficheros:** modificar `kdp-skill/scripts/bilingue/maqueta_enfrentada.py` (`_creditos`), `kdp-skill/scripts/bilingue/ebook_alterno.py` (`generar_epub`, `_content_opf`) y sus pruebas `test_maqueta_enfrentada.py` y `test_ebook_alterno.py`.
+**Ficheros:** modificar `kdp-skill/scripts/bilingue/maqueta_enfrentada.py` (`_creditos`) y `test_maqueta_enfrentada.py`. El EPUB bilingüe no necesita código nuevo: `epub_creditos.insertar_creditos(..., tras_idref="c00", idiomas=["es", "de"])` ya lo hace.
 
 **Interfaces:**
 - `libro["creditos"]: list[str]` (opcional): párrafos de la página de créditos, español y alemán seguidos. Sin esa clave, todo sale como hoy.
 - `maqueta_enfrentada._creditos(pdf, libro)`: con `libro["creditos"]`, dibuja esos párrafos con `CREDIT_STYLE` desde y=560 hacia abajo, con 6 pt entre párrafos y 12 pt por cada cadena vacía; si baja de `MARGIN_BOTTOM` → `ValueError("los créditos no caben")`. El número de páginas no cambia.
-- `ebook_alterno.generar_epub`: con `libro["creditos"]`, añade `OEBPS/creditos.xhtml` (título `Créditos / Impressum`, un `<p class="creditos">` por párrafo, escapado; la cadena vacía da `<p class="creditos">&#160;</p>`), lo declara en el manifiesto con `id="creditos"` y lo pone en el `spine` justo detrás de `c00`. No entra en el índice.
 
 - [ ] **Paso 1: pruebas que fallan**, añadidas a las clases existentes:
 
@@ -310,33 +320,18 @@ def test_creditos_que_no_caben(self):
     libro["creditos"] = ["línea"] * 80
     with self.assertRaisesRegex(ValueError, "no caben"):
         maquetar(libro, dir_imagenes, salida)
-
-# test_ebook_alterno.py
-def test_creditos_detras_del_titulo(self):
-    libro["creditos"] = ["© 2026 Eric Cordero", "", "Alle Rechte vorbehalten. <&>"]
-    generar_epub(libro, dir_imagenes, None, salida)
-    with zipfile.ZipFile(salida) as z:
-        opf = z.read("OEBPS/content.opf").decode("utf-8")
-        self.assertLess(opf.index('idref="c00"'), opf.index('idref="creditos"'))
-        self.assertLess(opf.index('idref="creditos"'), opf.index('idref="c01"'))
-        self.assertIn("Alle Rechte vorbehalten. &lt;&amp;&gt;", z.read("OEBPS/creditos.xhtml").decode("utf-8"))
-
-def test_sin_creditos_no_hay_fichero(self):
-    generar_epub(libro, dir_imagenes, None, salida)
-    with zipfile.ZipFile(salida) as z:
-        self.assertNotIn("OEBPS/creditos.xhtml", z.namelist())
 ```
 
-- [ ] **Paso 2:** `cd kdp-skill/scripts/bilingue && python -m unittest -v` → fallan las 4 nuevas.
+- [ ] **Paso 2:** `cd kdp-skill/scripts/bilingue && python -m unittest -v` → fallan las 2 nuevas.
 - [ ] **Paso 3:** implementar.
-- [ ] **Paso 4:** el mismo comando → `OK`, 35 pruebas.
+- [ ] **Paso 4:** el mismo comando → `OK`, 33 pruebas.
 
 ### Tarea 6: carpeta de entrega y LEEME (historia 6)
 
 **Ficheros:** crear `kdp-skill/scripts/creditos/generar_entrega.py` y `kdp-skill/scripts/creditos/test_generar_entrega.py`; el `LEEME.md` va en la carpeta de entrega (fuera de git).
 
 **Interfaces:**
-- Consume: `cargar_creditos` (t1), `creditos_epub.insertar_creditos` y `comprobar` (t2), `creditos_interior.montar_interior` y `comprobar` (t3), `cubierta_paginas.generar_svg_paginas`, `exportar_pdf` y `comprobar` (t4), `maquetar` y `generar_epub` con `libro["creditos"]` (t5).
+- Consume: `creditos_texto.cargar_creditos` (t1), `epub_seccion_creditos.insertar_creditos` y `comprobar` (t2), `interior_creditos.montar_interior` y `comprobar` (t3), `cubierta_lomo.ajustar_svg`, `exportar_pdf` y `comprobar_pdf` (t4), `maqueta_enfrentada.maquetar` con `libro["creditos"]` (t5) y `epub_creditos.insertar_creditos(..., tras_idref="c00")` para el EPUB bilingüe.
 - Produce: `generar(obra: str, creditos_json: str, entrega: str) -> dict[str, list[str]]`: crea en `entrega` (debe estar vacía salvo `creditos.json` y `LEEME.md`) `El-rompedor-de-burbujas-ebook-creditos.epub`, `Interior-108-paginas-creditos.pdf`, `Cubierta-108-paginas-300ppp.pdf`, `cubierta-108-300ppp.svg`, `bilingue-de/Interior-bilingue-creditos.pdf`, `bilingue-de/Der-Blasenbrecher-bilingue-creditos.epub` y `comprobacion.txt`; devuelve los fallos por fichero. CLI: `python generar_entrega.py <obra> <creditos.json> <entrega>`, código 1 si hay algún fallo.
 - La comprobación de la bilingüe: mismas páginas que `bilingue-de/Interior-bilingue-5.5x8.5.pdf` y mismo texto en todas menos la 2.
 
@@ -346,4 +341,4 @@ def test_sin_creditos_no_hay_fichero(self):
 
 ## Commits (los hace el controlador)
 
-Uno por tarea: `feat(creditos): <qué> (kdp-skill#14)`, con los dos ficheros de la tarea.
+Uno por tarea: `feat(creditos): <qué> (kdp-skill#14)`, con los ficheros de la tarea.
