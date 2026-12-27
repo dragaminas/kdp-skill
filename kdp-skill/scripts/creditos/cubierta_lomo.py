@@ -8,6 +8,7 @@ id="rect3"); la portada y sus textos se desplazan +delta; el texto del lomo
 """
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -43,8 +44,8 @@ def ajustar_svg(
     papel: str = "crema",
 ) -> float:
     """Escribe *svg_out* con la cubierta para *paginas_nuevas*; devuelve el ancho nuevo."""
-    if Path(svg_in).resolve() == Path(svg_out).resolve():
-        raise ValueError("La salida no puede sobrescribir el SVG de entrada")
+    if Path(svg_out).exists():
+        raise FileExistsError(svg_out)
     arbol = ET.parse(svg_in)
     raiz = arbol.getroot()
     ancho_antes = ancho_cubierta(paginas_antes, papel=papel)
@@ -88,21 +89,27 @@ def exportar_pdf(
     inkscape: str = "C:/Program Files/Inkscape/bin/inkscape.exe",
 ) -> None:
     """Exporta un SVG a PDF con Inkscape sin sobrescribir la salida."""
+    temporal = Path(f"{pdf}.tmp.pdf")
+    temporal.unlink(missing_ok=True)
     if Path(pdf).exists():
         raise FileExistsError(pdf)
     if not Path(inkscape).exists():
         raise FileNotFoundError(inkscape)
-    subprocess.run(
-        [
-            inkscape,
-            svg,
-            "--export-type=pdf",
-            "--export-text-to-path",
-            f"--export-filename={pdf}",
-        ],
-        check=True,
-        timeout=600,
-    )
+    try:
+        subprocess.run(
+            [
+                inkscape,
+                svg,
+                "--export-type=pdf",
+                "--export-text-to-path",
+                f"--export-filename={temporal}",
+            ],
+            check=True,
+            timeout=600,
+        )
+        os.replace(temporal, pdf)
+    finally:
+        temporal.unlink(missing_ok=True)
 
 
 def comprobar_pdf(
@@ -161,11 +168,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--pdf", help="PDF de cubierta que se exportará y comprobará")
     p.add_argument("--inkscape", default="C:/Program Files/Inkscape/bin/inkscape.exe")
     a = p.parse_args(argv)
+    if a.pdf:
+        if Path(a.pdf).exists():
+            raise FileExistsError(a.pdf)
+        if not Path(a.inkscape).exists():
+            raise FileNotFoundError(a.inkscape)
     ajustar_svg(a.svg_in, a.svg_out, a.paginas, a.paginas_antes, a.papel)
     if a.pdf:
         exportar_pdf(a.svg_out, a.pdf, a.inkscape)
         fallos = comprobar_pdf(a.pdf, a.paginas, a.papel)
         if fallos:
+            for destino in (a.svg_out, a.pdf):
+                if Path(destino).exists():
+                    os.replace(destino, f"{destino}.rechazado")
             for fallo in fallos:
                 print(fallo)
             return 1

@@ -70,12 +70,11 @@ def cargar_creditos(ruta: str, variante: str) -> list[str]:
         raise ValueError(f"Variante de créditos no encontrada: {variante}")
 
     parrafos = creditos[variante]
-    if (
-        not isinstance(parrafos, list)
-        or not parrafos
-        or not all(isinstance(parrafo, str) for parrafo in parrafos)
+    if not isinstance(parrafos, list) or not parrafos or not all(
+        isinstance(parrafo, str) for parrafo in parrafos
     ):
         raise ValueError(f"La variante {variante} no es una lista de cadenas válida")
+    parrafos = [parrafo if parrafo.strip() else "" for parrafo in parrafos]
     if not any(parrafo for parrafo in parrafos):
         raise ValueError(f"La variante {variante} no tiene ningún párrafo con texto")
     if parrafos[0] == "" or parrafos[-1] == "":

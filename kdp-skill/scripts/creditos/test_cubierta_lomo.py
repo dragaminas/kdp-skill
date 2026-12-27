@@ -60,7 +60,7 @@ def test_entrada_no_se_escribe(svg106, tmp_path):
     antes = hashlib.sha256(svg106.read_bytes()).hexdigest()
     ajustar_svg(str(svg106), str(tmp_path / "o.svg"), 108)
     assert hashlib.sha256(svg106.read_bytes()).hexdigest() == antes
-    with pytest.raises(ValueError):
+    with pytest.raises(FileExistsError):
         ajustar_svg(str(svg106), str(svg106), 108)
 
 
@@ -111,6 +111,9 @@ def test_exportar_pdf_no_sobrescribe_y_avisa_si_falta_inkscape(tmp_path):
     (tmp_path / "ya.pdf").write_bytes(b"x")
     with pytest.raises(FileExistsError):
         exportar_pdf("c.svg", str(tmp_path / "ya.pdf"))
+    temporal = tmp_path / "n.pdf.tmp.pdf"
+    temporal.write_bytes(b"temporal")
     with pytest.raises(FileNotFoundError):
         exportar_pdf("c.svg", str(tmp_path / "n.pdf"),
                      inkscape=str(tmp_path / "no-inkscape.exe"))
+    assert not temporal.exists()

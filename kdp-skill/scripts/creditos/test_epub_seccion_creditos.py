@@ -57,6 +57,17 @@ def _alterar_seccion(origen, destino):
             copia.compress_type = info.compress_type
             salida.writestr(copia, datos)
 
+def _alterar_entrada(origen, destino, nombre, transformar):
+    with zipfile.ZipFile(origen) as entrada, zipfile.ZipFile(destino, "w") as salida:
+        for info in entrada.infolist():
+            datos = entrada.read(info.filename)
+            if info.filename == nombre:
+                datos = transformar(datos)
+            copia = zipfile.ZipInfo(info.filename, date_time=info.date_time)
+            copia.compress_type = info.compress_type
+            salida.writestr(copia, datos)
+
+
 
 class EpubSeccionCreditos(unittest.TestCase):
     def setUp(self):
@@ -98,8 +109,10 @@ class EpubSeccionCreditos(unittest.TestCase):
 
     def test_no_inserta_dos_veces_ni_sobrescribe(self):
         insertar_creditos(self.origen, self.destino, PARRAFOS)
+        Path(f"{self.destino}.tmp").write_bytes(b"temporal")
         with self.assertRaises(FileExistsError):
             insertar_creditos(self.origen, self.destino, PARRAFOS)
+        self.assertFalse(Path(f"{self.destino}.tmp").exists())
         with self.assertRaises(ValueError):
             insertar_creditos(self.destino, self.destino + ".2", PARRAFOS)
 
@@ -108,3 +121,26 @@ class EpubSeccionCreditos(unittest.TestCase):
         alterado = os.path.join(self.tmp.name, "alterado.epub")
         _alterar_seccion(self.destino, alterado)
         self.assertNotEqual(comprobar(alterado, self.origen, PARRAFOS), [])
+    def test_comprobar_detecta_css_vaciado(self):
+        insertar_creditos(self.origen, self.destino, PARRAFOS)
+        alterado = os.path.join(self.tmp.name, "css-vacio.epub")
+        _alterar_entrada(self.destino, alterado, CSS, lambda _datos: b"")
+        self.assertNotEqual(comprobar(alterado, self.origen, PARRAFOS), [])
+
+    def test_comprobar_detecta_opf_roto(self):
+        insertar_creditos(self.origen, self.destino, PARRAFOS)
+        alterado = os.path.join(self.tmp.name, "opf-roto.epub")
+        _alterar_entrada(self.destino, alterado, OPF, lambda _datos: b"roto")
+        self.assertNotEqual(comprobar(alterado, self.origen, PARRAFOS), [])
+
+    def test_comprobar_detecta_clase_de_parrafo_quitada(self):
+        insertar_creditos(self.origen, self.destino, PARRAFOS)
+        alterado = os.path.join(self.tmp.name, "clase-quita.epub")
+        _alterar_entrada(
+            self.destino,
+            alterado,
+            SECCION,
+            lambda datos: datos.replace(b'class="creditos-p"', b'class="otro-p"', 1),
+        )
+        self.assertNotEqual(comprobar(alterado, self.origen, PARRAFOS), [])
+

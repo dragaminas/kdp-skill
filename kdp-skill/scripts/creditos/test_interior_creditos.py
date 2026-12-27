@@ -125,7 +125,47 @@ class InteriorCreditos(unittest.TestCase):
         self.assertEqual(lineas[-2:], ["", "fin"])
         self.assertTrue(all(fuente.text_length(l, fontsize=9) <= 291 for l in lineas))
 
+    def test_creditos_con_fuente_completa_conservan_caracteres(self):
+        parrafos = ["Größe – «Ñandú» — ©"]
+        montar_interior(str(self.base), {}, str(self.salida), parrafos)
+        documento = fitz.open(str(self.salida))
+        try:
+            self.assertEqual(documento[1].get_text().strip(), parrafos[0])
+        finally:
+            documento.close()
+
+    def test_comprobar_detecta_ilustracion_sustituida(self):
+        _viejo(self.base, {3: self.png}, self.viejo)
+        otra = self._tmp / "otra-ilustracion.png"
+        pix = fitz.Pixmap(fitz.csGRAY, fitz.IRect(0, 0, 40, 60))
+        pix.clear_with(200)
+        pix.save(str(otra))
+        montar_interior(str(self.base), {3: str(otra)}, str(self.salida), PARRAFOS)
+        self.assertIn("cambió la imagen de la página 3", comprobar(
+            str(self.salida), str(self.viejo), PARRAFOS
+        ))
+
+    def test_comprobar_detecta_rectangulo_en_la_ultima_pagina(self):
+        _viejo(self.base, {3: self.png}, self.viejo)
+        montar_interior(str(self.base), {3: str(self.png)}, str(self.salida), PARRAFOS)
+        alterada = self._tmp / "ultima-alterada.pdf"
+        documento = fitz.open(str(self.salida))
+        documento[-1].draw_rect(fitz.Rect(10, 10, 20, 20), color=(0, 0, 0), fill=(0, 0, 0))
+        documento.save(str(alterada))
+        documento.close()
+        self.assertIn("la última página no está en blanco", comprobar(
+            str(alterada), str(self.viejo), PARRAFOS
+        ))
+
+    def test_creditos_solo_numeros_no_son_folio(self):
+        parrafos = ["9798149232673"]
+        _viejo(self.base, {}, self.viejo)
+        montar_interior(str(self.base), {}, str(self.salida), parrafos)
+        self.assertEqual(comprobar(str(self.salida), str(self.viejo), parrafos), [])
+
     def test_no_sobrescribe(self):
         montar_interior(str(self.base), {3: str(self.png)}, str(self.salida), PARRAFOS)
+        Path(f"{self.salida}.tmp").write_bytes(b"temporal")
         with self.assertRaises(FileExistsError):
             montar_interior(str(self.base), {3: str(self.png)}, str(self.salida), PARRAFOS)
+        self.assertFalse(Path(f"{self.salida}.tmp").exists())

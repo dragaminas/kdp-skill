@@ -42,3 +42,8 @@ class CargarCreditos(unittest.TestCase):
         for valor in (["", ""], ["", "a"], ["a", ""]):
             with self.assertRaises(ValueError):
                 cargar_creditos(self._json({"v": valor}), "v")
+
+    def test_parrafos_solo_con_espacios_son_vacios(self):
+        for valor in (["   "], [" ", "a"], ["a", "  "]):
+            with self.assertRaises(ValueError):
+                cargar_creditos(self._json({"v": valor}), "v")
