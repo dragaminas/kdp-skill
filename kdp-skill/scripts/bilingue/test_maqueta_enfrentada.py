@@ -187,5 +187,46 @@ class MaquetaEnfrentadaTests(unittest.TestCase):
                 self.assertIn("/FontFile2", descriptor)
 
 
+    def test_creditos_del_libro_van_en_la_pagina_2_sin_cambiar_el_total(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            imagen = Path(tmp) / "ilustracion.png"
+            imagen.write_bytes(PNG_10X10)
+            salida_a = Path(tmp) / "sin-creditos.pdf"
+            salida_b = Path(tmp) / "con-creditos.pdf"
+            libro = libro_sintetico()
+            sin = maquetar(libro, tmp, str(salida_a))["paginas"]
+            libro["creditos"] = [
+                "© 2026 Eric Cordero",
+                "Todos los derechos reservados.",
+                "",
+                "Alle Rechte vorbehalten.",
+            ]
+            con = maquetar(libro, tmp, str(salida_b))["paginas"]
+            self.assertEqual(sin, con)
+            texto = PdfReader(str(salida_b)).pages[1].extract_text()
+            self.assertIn("Alle Rechte vorbehalten.", texto)
+            self.assertNotIn("Traducción al alemán", texto)
+
+    def test_creditos_que_no_caben(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            imagen = Path(tmp) / "ilustracion.png"
+            imagen.write_bytes(PNG_10X10)
+            salida = Path(tmp) / "con-creditos.pdf"
+            libro = libro_sintetico()
+            libro["creditos"] = ["línea"] * 80
+            with self.assertRaisesRegex(ValueError, "no caben"):
+                maquetar(libro, tmp, str(salida))
+
+
+    def test_creditos_vacios_que_no_caben(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            imagen = Path(tmp) / "ilustracion.png"
+            imagen.write_bytes(PNG_10X10)
+            salida = Path(tmp) / "con-creditos-vacios.pdf"
+            libro = libro_sintetico()
+            libro["creditos"] = [""] * 50
+            with self.assertRaisesRegex(ValueError, "no caben"):
+                maquetar(libro, tmp, str(salida))
+
 if __name__ == "__main__":
     unittest.main()

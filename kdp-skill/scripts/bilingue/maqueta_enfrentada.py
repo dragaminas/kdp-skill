@@ -290,18 +290,34 @@ def _portadilla(pdf: canvas.Canvas, libro: dict) -> None:
 
 
 def _creditos(pdf: canvas.Canvas, libro: dict) -> None:
-    creditos = [
-        "© 2026 Eric Cordero",
-        "Traducción al alemán: Eric Cordero con ayuda de inteligencia artificial; "
-        "revisada por un lector nativo",
-        "Edición bilingüe español–alemán",
-    ]
-    y = 410.0
-    for texto in creditos:
+    if "creditos" not in libro:
+        creditos = [
+            "© 2026 Eric Cordero",
+            "Traducción al alemán: Eric Cordero con ayuda de inteligencia artificial; "
+            "revisada por un lector nativo",
+            "Edición bilingüe español–alemán",
+        ]
+        y = 410.0
+        for texto in creditos:
+            parrafo = Paragraph(html.escape(texto, quote=False), CREDIT_STYLE)
+            _, alto = parrafo.wrap(TEXT_WIDTH, 120)
+            parrafo.drawOn(pdf, MARGIN_OUTER, y - alto)
+            y -= alto + 24
+        return
+
+    y = 560.0
+    for texto in libro["creditos"]:
+        if texto == "":
+            y -= 12
+            if y < MARGIN_BOTTOM:
+                raise ValueError("los créditos no caben")
+            continue
         parrafo = Paragraph(html.escape(texto, quote=False), CREDIT_STYLE)
         _, alto = parrafo.wrap(TEXT_WIDTH, 120)
+        if y - alto < MARGIN_BOTTOM:
+            raise ValueError("los créditos no caben")
         parrafo.drawOn(pdf, MARGIN_OUTER, y - alto)
-        y -= alto + 24
+        y -= alto + 6
 
 
 def _glosario_parrafos(libro: dict) -> list[Paragraph]:
