@@ -56,3 +56,31 @@ def lineas_desde_args(idioma: str, a) -> list[str]:
     return texto_creditos(
         idioma, anio=a.anio, isbn=a.isbn, edicion=a.edicion, sello=a.sello, direccion=a.direccion
     )
+HUECOS = ("[", "]", "PENDIENTE", "TODO")
+
+
+def cargar_creditos(ruta: str, variante: str) -> list[str]:
+    """Carga y valida los párrafos de créditos de una variante JSON."""
+    import json
+
+    with open(ruta, encoding="utf-8") as f:
+        creditos = json.load(f)
+
+    if not isinstance(creditos, dict) or variante not in creditos:
+        raise ValueError(f"Variante de créditos no encontrada: {variante}")
+
+    parrafos = creditos[variante]
+    if (
+        not isinstance(parrafos, list)
+        or not parrafos
+        or not all(isinstance(parrafo, str) for parrafo in parrafos)
+    ):
+        raise ValueError(f"La variante {variante} no es una lista de cadenas válida")
+    if not any(parrafo for parrafo in parrafos):
+        raise ValueError(f"La variante {variante} no tiene ningún párrafo con texto")
+    if parrafos[0] == "" or parrafos[-1] == "":
+        raise ValueError(f"La variante {variante} no puede empezar ni acabar en blanco")
+    for parrafo in parrafos:
+        if any(hueco in parrafo for hueco in HUECOS):
+            raise ValueError(f"La variante {variante} contiene un hueco sin rellenar")
+    return parrafos
