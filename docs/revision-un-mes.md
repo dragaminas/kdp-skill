@@ -1,6 +1,6 @@
-# «El rompedor de burbujas»: revisión al mes del lanzamiento (kdp-skill#5)
+# «El rompedor de burbujas»: revisión al mes de la promoción (kdp-skill#5)
 
-Ebook publicado el 2026-12-05 y tapa blanda el 2026-12-06 (frente obra). **La revisión toca el 2027-01-05**, con el periodo del 2026-12-05 al 2027-01-04.
+Ebook publicado el 2026-12-05 y tapa blanda el 2026-12-06 (frente obra). Por decisión de Eric (2026-12-28), el mes se cuenta desde la promoción del 2026-12-18: **la revisión toca el 2027-01-18**, con el periodo del 2026-12-18 al 2027-01-17.
 
 ## Qué mira Eric (unos 10 minutos)
 
@@ -8,7 +8,7 @@ Las cifras solo se ven desde su cuenta. Las apunta en la sala del ticket:
 
 | Dónde | Qué apuntar |
 | --- | --- |
-| KDP › Informes › Panel (periodo 05/12–04/01, todas las tiendas) | Pedidos de ebook, pedidos de tapa blanda, páginas leídas de Kindle Unlimited (KENP), regalías estimadas |
+| KDP › Informes › Panel (periodo 18/12–17/01, todas las tiendas, vista por día) | Descargas gratuitas, pedidos de ebook, pedidos de tapa blanda y páginas leídas de Kindle Unlimited (KENP), día a día; regalías estimadas |
 | KDP › Informes › Pedidos por tienda | Cuántos pedidos salen de Amazon.es y cuántos de otras tiendas |
 | Ficha en Amazon.es (ebook y tapa blanda) | Número de valoraciones, media de estrellas, reseñas escritas, posición en el ranking de ventas y en sus tres categorías |
 | Goodreads (si el libro ya aparece) | Valoraciones y reseñas |
@@ -16,18 +16,18 @@ Las cifras solo se ven desde su cuenta. Las apunta en la sala del ticket:
 
 Las 106 páginas del libro equivalen a unas 100–130 páginas KENP; para comparar, cada ~110 páginas leídas cuentan como una lectura completa.
 
-## Qué cuenta como «poco movimiento» (propuesta)
+## Cuándo se proponen anuncios: pérdida de inercia
 
-Se cumple si se dan las dos cosas en el mes:
+Criterio de Eric (2026-12-28): se proponen anuncios si se pierde la inercia, es decir, si hay **varios días sin descargas ni ventas**.
 
-- menos de 10 ventas más lecturas completas (pedidos de ebook + tapa blanda + páginas KENP / 110), y
-- menos de 3 valoraciones en Amazon.es.
+Lectura concreta: en la vista por día del panel, **4 días seguidos o más** en los que no hay ninguna descarga gratuita, ningún pedido (ebook o tapa blanda) y ninguna página leída. Las páginas leídas cuentan como movimiento porque son lecturas de Kindle Unlimited.
 
-Si se supera alguno, no se proponen anuncios: se sigue con la promoción gratuita del plan (reseñadores, listas, redes) y se vuelve a mirar al cumplir dos meses.
+- Si no se pierde la inercia, no hay anuncios: se sigue con la promoción gratuita del plan (reseñadores, listas, redes) y se vuelve a mirar al mes siguiente.
+- Si se pierde, se propone a Eric un mes de anuncios (abajo).
 
-## Si hay poco movimiento: campaña pequeña propuesta
+## Si se pierde la inercia: un mes de anuncios
 
-Esto cambia la decisión del 2026-12-05 de gasto cero; por eso Eric la aprueba aparte.
+Esto cambia la decisión del 2026-12-05 de gasto cero; Eric aprueba la campaña antes de montarla.
 
 | Parámetro | Propuesta |
 | --- | --- |
