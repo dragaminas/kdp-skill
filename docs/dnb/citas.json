@@ -1,0 +1,352 @@
+[
+ {
+  "id": "obligados",
+  "fichero": "dnb-sammelauftrag.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/sammeln_node.html",
+  "leido": "2026-12-28",
+  "cita": "Ablieferungspflichtig sind alle Unternehmen, Institutionen oder Personen, die das Recht haben, das Medienwerk zu verbreiten oder öffentlich zugänglich zu machen, also Verlage, herausgebende Stellen oder Selbstverleger, und die ihren Sitz, eine Betriebsstätte oder ihren Hauptwohnsitz in Deutschland haben."
+ },
+ {
+  "id": "dos-ejemplares",
+  "fichero": "dnb-sammelauftrag.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/sammeln_node.html",
+  "leido": "2026-12-28",
+  "cita": "Veröffentlichen Sie ein Medienwerk auf einem körperlichen Träger in Deutschland, dann sind Sie dazu verpflichtet, zwei Exemplare an die Deutsche Nationalbibliothek zu senden: unaufgefordert und unentgeltlich."
+ },
+ {
+  "id": "digital-un-ejemplar",
+  "fichero": "dnb-sammelauftrag.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/sammeln_node.html",
+  "leido": "2026-12-28",
+  "cita": "Netzpublikationen sammeln wir in einfacher Ausfertigung."
+ },
+ {
+  "id": "papel-y-digital",
+  "fichero": "dnb-sammelauftrag.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/sammeln_node.html",
+  "leido": "2026-12-28",
+  "cita": "Erscheint eine Publikation sowohl als physische Ausgabe als auch als Netzpublikation, sind grundsätzlich beide Erscheinungsformen ablieferungspflichtig."
+ },
+ {
+  "id": "bajo-demanda",
+  "fichero": "dnb-sammelauftrag.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/sammeln_node.html",
+  "leido": "2026-12-28",
+  "cita": "Auch Medienwerke, die einzeln auf Anforderung („on demand\") gedruckt werden, unterliegen der Ablieferungspflicht. Wir sammeln sie in der Regel in digitaler Form als Netzpublikation, bei höheren Auflagen, ab 25 Stück, wird auch die Ablieferung von zwei physischen Exemplaren erwartet."
+ },
+ {
+  "id": "cualquier-idioma",
+  "fichero": "dnb-koerperliche-medienwerke.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Koerperliche_Medienwerke/koerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "alle in Deutschland erscheinenden Veröffentlichungen, unabhängig von der Sprache"
+ },
+ {
+  "id": "sin-editorial-ni-isbn",
+  "fichero": "dnb-koerperliche-medienwerke.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Koerperliche_Medienwerke/koerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Dabei ist es unerheblich, ob das Medienwerk in einem Verlag erscheint, privat verlegt wird oder ob es eine ISBN/ISSN besitzt."
+ },
+ {
+  "id": "papel-plazo",
+  "fichero": "dnb-koerperliche-medienwerke.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Koerperliche_Medienwerke/koerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Bitte senden Sie die Pflichtexemplare körperlicher Medienwerke vollständig und in einwandfreiem Zustand an uns. Die Ablieferung erfolgt unentgeltlich und auf eigene Kosten. Innerhalb einer Woche nach Beginn der Verbreitung oder öffentlichen Zugänglichmachung muss das Medienwerk bei uns eintreffen."
+ },
+ {
+  "id": "papel-leipzig",
+  "fichero": "dnb-koerperliche-medienwerke.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Koerperliche_Medienwerke/koerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Nach Leipzig abgeliefert werden: In zweifacher Ausfertigung Veröffentlichungen aus Berlin, Brandenburg, Mecklenburg-Vorpommern, Nordrhein-Westfalen, Sachsen, Sachsen-Anhalt oder Thüringen"
+ },
+ {
+  "id": "papel-frankfurt",
+  "fichero": "dnb-koerperliche-medienwerke.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Koerperliche_Medienwerke/koerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Nach Frankfurt am Main abgeliefert werden: In zweifacher Ausfertigung Veröffentlichungen aus Baden-Württemberg, Bayern, Bremen, Hamburg, Hessen, Niedersachsen, Rheinland-Pfalz, Saarland oder Schleswig-Holstein"
+ },
+ {
+  "id": "si-no-se-entrega",
+  "fichero": "dnb-koerperliche-medienwerke.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Koerperliche_Medienwerke/koerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Wird der Ablieferungspflicht nicht nachgekommen, sind wir zur Mahnung berechtigt. Bleibt das Mahnverfahren erfolglos, kann die Deutsche Nationalbibliothek das Medienwerk auf anderem Weg erwerben und dem Ablieferungspflichtigen die Kosten dafür in Rechnung stellen."
+ },
+ {
+  "id": "direccion-leipzig",
+  "fichero": "dnb-lieferadressen.txt",
+  "url": "https://www.dnb.de/DE/Service/AdresseAnfahrt/anfahrt_node.html",
+  "leido": "2026-12-28",
+  "cita": "Deutsche Nationalbibliothek Deutscher Platz 1 04103 Leipzig"
+ },
+ {
+  "id": "direccion-frankfurt",
+  "fichero": "dnb-lieferadressen.txt",
+  "url": "https://www.dnb.de/DE/Service/AdresseAnfahrt/anfahrt_node.html",
+  "leido": "2026-12-28",
+  "cita": "Deutsche Nationalbibliothek Adickesallee 1 60322 Frankfurt am Main"
+ },
+ {
+  "id": "kindle",
+  "fichero": "dnb-netzpublikationen.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Unkoerperliche_Medienwerke/unkoerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Grundsätzlich gehören auch die über Amazon Kindle Direct Publishing vertriebenen E-Books zum Sammelauftrag der Deutschen Nationalbibliothek. Das herstellerspezifische Dateiformat eignet sich nach derzeitiger Einschätzung allerdings nicht für die Langzeitarchivierung und kann daher nicht abgeliefert werden. Selbstverleger haben stattdessen die Möglichkeit, eine Version Ihres E-Books als PDF oder im EPUB-Format über unser Webformular zu übermitteln."
+ },
+ {
+  "id": "igual-al-publicado",
+  "fichero": "dnb-netzpublikationen.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Unkoerperliche_Medienwerke/unkoerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Die Deutsche Nationalbibliothek nimmt nur tatsächlich veröffentlichte Medienwerke in ihre Sammlungen auf. Diese müssen sowohl inhaltlich als auch im Format mit der Original-Publikation übereinstimmen."
+ },
+ {
+  "id": "formatos",
+  "fichero": "dnb-netzpublikationen.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Unkoerperliche_Medienwerke/unkoerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Mit allen Verfahren können Sie PDF- und EPUB-Dateien sowie ZIP-Dateien als Container- bzw. Archivdateien übertragen."
+ },
+ {
+  "id": "sin-proteccion",
+  "fichero": "dnb-netzpublikationen.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Unkoerperliche_Medienwerke/unkoerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Um die Langzeitarchivierung zu gewährleisten, dürfen abgelieferte Netzpublikationen nicht mit einem Kennwort- und/oder Kopierschutz versehen sein."
+ },
+ {
+  "id": "formulario-para-pocos",
+  "fichero": "dnb-netzpublikationen.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Unkoerperliche_Medienwerke/unkoerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Die Webformulare eignen sich für kleinere Mengen von Netzpublikationen. Sie können damit Monografien, Hochschulprüfungsarbeiten und Noten sowie Zeitschriften abliefern."
+ },
+ {
+  "id": "cierre-registro",
+  "fichero": "dnb-netzpublikationen.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Unkoerperliche_Medienwerke/unkoerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Vom 16.12.2026 bis voraussichtlich 04.01.2027 steht das Formular zur Registrierung als Ablieferer von Netzpublikationen nicht zur Verfügung."
+ },
+ {
+  "id": "cierre-formularios",
+  "fichero": "dnb-netzpublikationen.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Unkoerperliche_Medienwerke/unkoerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Vom 16.12.2026 bis voraussichtlich 04.01.2027 stehen die Webformulare zur Ablieferung von Netzpublikationen nicht zur Verfügung."
+ },
+ {
+  "id": "registro-obligatorio",
+  "fichero": "dnb-netzpublikationen.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Unkoerperliche_Medienwerke/unkoerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Auch für die Ablieferung von digitalen Publikationen müssen Sie bei uns registriert sein."
+ },
+ {
+  "id": "registro-correo",
+  "fichero": "dnb-netzpublikationen.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Unkoerperliche_Medienwerke/unkoerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Unmittelbar nach der Registrierung erhalten Sie eine E-Mail mit dem Passwort. Klicken Sie auf den darin enthaltenen Link, um den Registrierungsvorgang abzuschließen."
+ },
+ {
+  "id": "registro-activacion",
+  "fichero": "dnb-netzpublikationen.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Unkoerperliche_Medienwerke/unkoerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Ihr Ablieferungskonto schalten wir auf Antrag frei. Klicken Sie dafür bitte nach dem Login auf „Mein Konto“/„Freischaltung beantragen für“/„Ablieferung von Netzpublikationen“. Nachdem Ihr Antrag bei uns eingegangen ist, senden wir Ihnen innerhalb eines Arbeitstages eine Nachricht per E-Mail."
+ },
+ {
+  "id": "confirmacion-envio",
+  "fichero": "dnb-netzpublikationen.txt",
+  "url": "https://www.dnb.de/DE/Professionell/Sammeln/Unkoerperliche_Medienwerke/unkoerperliche_medienwerke_node.html",
+  "leido": "2026-12-28",
+  "cita": "Nach dem Absenden des Formulars erhalten Sie eine Bestätigung der erfolgreichen Datenübermittlung."
+ },
+ {
+  "id": "epub-y-pdf",
+  "fichero": "dnb-hilfe-webformular.txt",
+  "url": "https://www.dnb.de/DE/Service/Hilfe/HilfeNP/hilfeNp_node.html",
+  "leido": "2026-12-28",
+  "cita": "Es können PDF-Dokumente, E-Books im EPUB-Format und ZIP-Dateien (als Containerdateien) übertragen werden. Liegt Ihre Publikation sowohl im EPUB- als auch im PDF-Format vor, müssen beide Dateien abgeliefert werden. Ausnahme: Haben beide Formate die gleiche ISBN, ist technisch bedingt nur die Ablieferung einer Datei möglich. Bitte liefern Sie uns keine unveröffentlichten, extra für uns hergestellten PDF-Versionen."
+ },
+ {
+  "id": "sin-numero",
+  "fichero": "dnb-hilfe-webformular.txt",
+  "url": "https://www.dnb.de/DE/Service/Hilfe/HilfeNP/hilfeNp_node.html",
+  "leido": "2026-12-28",
+  "cita": "Hat Ihre Publikation keinen der auswählbaren Identifier, ist die Angabe einer von Ihnen intern vergebenen Identifikation zur Dublettenkontrolle obligatorisch."
+ },
+ {
+  "id": "direccion-web",
+  "fichero": "dnb-hilfe-webformular.txt",
+  "url": "https://www.dnb.de/DE/Service/Hilfe/HilfeNP/hilfeNp_node.html",
+  "leido": "2026-12-28",
+  "cita": "Hier muss eine URL angegeben werden, die entweder direkt zur Publikation führt oder zu einer Einstiegsseite, die der Publikation unmittelbar vorgeschaltet ist. Wichtig ist, dass die angegebene URL nicht mehrdeutig ist, sondern eindeutig nur diese Netzpublikation adressiert."
+ },
+ {
+  "id": "telefono-solo-cifras",
+  "fichero": "dnb-hilfe-webformular.txt",
+  "url": "https://www.dnb.de/DE/Service/Hilfe/HilfeNP/hilfeNp_node.html",
+  "leido": "2026-12-28",
+  "cita": "In allen Feldern zur Telefonnummer dürfen nur Zahlen eingetragen werden, also zum Beispiel keine Sonder- oder Leerzeichen."
+ },
+ {
+  "id": "tipo-bajo-demanda",
+  "fichero": "dnb-anleitung-webformular-monografien.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npMonoNotenHssAusf.pdf?__blob=publicationFile&v=12",
+  "leido": "2026-12-28",
+  "cita": "Print-on-Demand-Veröffentlichung (Ablieferung eines digitalen Exemplars bei weniger als 25 verbreiteten Printexemplaren)"
+ },
+ {
+  "id": "tipo-monografia",
+  "fichero": "dnb-anleitung-webformular-monografien.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npMonoNotenHssAusf.pdf?__blob=publicationFile&v=12",
+  "leido": "2026-12-28",
+  "cita": "Monografie (zum Beispiel: E-Book, Band einer Reihe, Roman)"
+ },
+ {
+  "id": "seis-pasos",
+  "fichero": "dnb-anleitung-webformular-monografien.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npMonoNotenHssAusf.pdf?__blob=publicationFile&v=12",
+  "leido": "2026-12-28",
+  "cita": "1. Ablieferung für 2. Hochladen der Netzpublikation 3. Angaben zur Netzpublikation 4. Angaben über Personen, Organisationen und Inhalt 5. Angaben zur Startdatei 6. Daten bestätigen"
+ },
+ {
+  "id": "limite-100-mb",
+  "fichero": "dnb-anleitung-webformular-monografien.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npMonoNotenHssAusf.pdf?__blob=publicationFile&v=12",
+  "leido": "2026-12-28",
+  "cita": "Die Publikation darf eine Größe von 100 MB nicht überschreiten."
+ },
+ {
+  "id": "anio-en-linea",
+  "fichero": "dnb-anleitung-webformular-monografien.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npMonoNotenHssAusf.pdf?__blob=publicationFile&v=12",
+  "leido": "2026-12-28",
+  "cita": "Geben Sie an, in welchem Jahr die Publikation online veröffentlicht wurde. Tragen Sie das Jahr in vierstelliger Form ein."
+ },
+ {
+  "id": "anio-impreso",
+  "fichero": "dnb-anleitung-webformular-monografien.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npMonoNotenHssAusf.pdf?__blob=publicationFile&v=12",
+  "leido": "2026-12-28",
+  "cita": "Füllen Sie dieses Feld nur aus, wenn Sie die digitale Kopie einer zuvor gedruckten Publikation abliefern möchten (beispielsweise ein gescanntes Buch)."
+ },
+ {
+  "id": "acceso-archivo",
+  "fichero": "dnb-anleitung-webformular-monografien.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npMonoNotenHssAusf.pdf?__blob=publicationFile&v=12",
+  "leido": "2026-12-28",
+  "cita": "Soll für das Archivexemplar keine Möglichkeit zum Herunterladen, Speichern, Versenden oder Verändern der Datei gegeben sein, wählen Sie „nur an speziellen Rechnern in den Lesesälen der Deutschen Nationalbibliothek“ aus."
+ },
+ {
+  "id": "correo-confirmacion",
+  "fichero": "dnb-anleitung-webformular-monografien.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npMonoNotenHssAusf.pdf?__blob=publicationFile&v=12",
+  "leido": "2026-12-28",
+  "cita": "Diese E-Mail bestätigt Ihnen die erfolgreiche Ablieferung. Sie enthält alle erfassten Daten und zusätzlich den Link zum neuen Eintrag im Online-Katalog der Deutschen Nationalbibliothek."
+ },
+ {
+  "id": "registro-particular",
+  "fichero": "dnb-anleitung-registrierung.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npRegAusf.pdf?__blob=publicationFile&v=10",
+  "leido": "2026-12-28",
+  "cita": "Wenn Sie keinen Organisationsnamen haben, weil Sie ein privater Ablieferer sind, geben Sie Ihren Namen bitte erneut ein."
+ },
+ {
+  "id": "registro-sin-signos",
+  "fichero": "dnb-anleitung-registrierung.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npRegAusf.pdf?__blob=publicationFile&v=10",
+  "leido": "2026-12-28",
+  "cita": "Bitte beachten Sie bei der Eingabe, dass im Feld „Name und ggf. c/o“ weder Zeilenumbrüche noch Sonderzeichen eingegeben werden dürfen."
+ },
+ {
+  "id": "registro-telefono",
+  "fichero": "dnb-anleitung-registrierung.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npRegAusf.pdf?__blob=publicationFile&v=10",
+  "leido": "2026-12-28",
+  "cita": "Die Angabe einer persönlichen Telefonnummer des Ansprechpartners ist zwingend notwendig."
+ },
+ {
+  "id": "registro-prefijo",
+  "fichero": "dnb-anleitung-registrierung.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npRegAusf.pdf?__blob=publicationFile&v=10",
+  "leido": "2026-12-28",
+  "cita": "Die Landesvorwahl für Deutschland lautet „0049“."
+ },
+ {
+  "id": "registro-aviso",
+  "fichero": "dnb-anleitung-registrierung.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Netzpublikationen/npRegAusf.pdf?__blob=publicationFile&v=10",
+  "leido": "2026-12-28",
+  "cita": "Sie werden per E-Mail benachrichtigt, sobald Ihr Konto freigeschaltet ist."
+ },
+ {
+  "id": "ley-obligados",
+  "fichero": "dnbg-15.txt",
+  "url": "https://www.gesetze-im-internet.de/dnbg/__15.html",
+  "leido": "2026-12-28",
+  "cita": "Ablieferungspflichtig ist, wer berechtigt ist, das Medienwerk zu verbreiten oder öffentlich zugänglich zu machen und den Sitz, eine Betriebsstätte oder den Hauptwohnsitz in Deutschland hat."
+ },
+ {
+  "id": "ley-plazo",
+  "fichero": "dnbg-16.txt",
+  "url": "https://www.gesetze-im-internet.de/dnbg/__16.html",
+  "leido": "2026-12-28",
+  "cita": "Die Ablieferungspflichtigen haben die Medienwerke vollständig, in einwandfreiem, nicht befristet benutzbarem Zustand und zur dauerhaften Archivierung durch die Bibliothek geeignet unentgeltlich und auf eigene Kosten binnen einer Woche seit Beginn der Verbreitung oder der öffentlichen Zugänglichmachung an die Bibliothek oder der von dieser benannten Stelle abzuliefern."
+ },
+ {
+  "id": "ley-retraso",
+  "fichero": "dnbg-14.txt",
+  "url": "https://www.gesetze-im-internet.de/dnbg/__14.html",
+  "leido": "2026-12-28",
+  "cita": "Wird die Ablieferungspflicht nicht binnen einer Woche seit Beginn der Verbreitung oder der öffentlichen Zugänglichmachung des Medienwerkes erfüllt, ist die Bibliothek nach Mahnung und fruchtlosem Ablauf von weiteren drei Wochen berechtigt, die Medienwerke auf Kosten der Ablieferungspflichtigen anderweitig zu beschaffen."
+ },
+ {
+  "id": "ley-multa",
+  "fichero": "dnbg-19.txt",
+  "url": "https://www.gesetze-im-internet.de/dnbg/__19.html",
+  "leido": "2026-12-28",
+  "cita": "Die Ordnungswidrigkeit kann mit einer Geldbuße bis zu zehntausend Euro geahndet werden."
+ },
+ {
+  "id": "norma-menos-de-25",
+  "fichero": "pflav.txt",
+  "url": "https://www.gesetze-im-internet.de/pflav/BJNR201300008.html",
+  "leido": "2026-12-28",
+  "cita": "Dissertationen, Habilitationsschriften und einzeln auf Anforderung hergestellte Medienwerke, die mit weniger als 25 Exemplaren in körperlicher Form verbreitet werden, wenn diese nach Maßgabe der Bibliothek in einer zur Archivierung und Bereitstellung geeigneten unkörperlichen Form abgeliefert wurden"
+ },
+ {
+  "id": "norma-reimpresion",
+  "fichero": "pflav.txt",
+  "url": "https://www.gesetze-im-internet.de/pflav/BJNR201300008.html",
+  "leido": "2026-12-28",
+  "cita": "Von inhaltlich oder bibliografisch unveränderten Neuauflagen einschließlich höherer Tausender sind keine Ausfertigungen abzuliefern, wenn Ausfertigungen der ursprünglichen Ausgabe abgeliefert worden sind."
+ },
+ {
+  "id": "kdp-copias-estado",
+  "fichero": "kdp-copias-para-el-autor.txt",
+  "url": "https://kdp.amazon.com/es_ES/help/topic/GVEG4YA9G2T7N6DR",
+  "leido": "2026-12-28",
+  "cita": "Solo puede realizar pedidos de copias para el autor de libros que estén en el estado En línea o En línea - Con cambios sin publicar."
+ },
+ {
+  "id": "kdp-copias-limites",
+  "fichero": "kdp-copias-para-el-autor.txt",
+  "url": "https://kdp.amazon.com/es_ES/help/topic/GVEG4YA9G2T7N6DR",
+  "leido": "2026-12-28",
+  "cita": "El máximo de copias de prueba es 5 y el máximo de copias para el autor es 999."
+ },
+ {
+  "id": "kdp-copias-envio",
+  "fichero": "kdp-copias-para-el-autor.txt",
+  "url": "https://kdp.amazon.com/es_ES/help/topic/GVEG4YA9G2T7N6DR",
+  "leido": "2026-12-28",
+  "cita": "Los pedidos de prueba y de copias para el autor no incluyen envío gratuito ni envío con Prime."
+ }
+]
