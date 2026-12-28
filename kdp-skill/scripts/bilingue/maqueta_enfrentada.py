@@ -100,6 +100,7 @@ CHAPTER_STYLE = _style("BilingueCapitulo", size=18, leading=22, alignment=TA_CEN
 GLOSSARY_STYLE = _style("BilingueGlosario")
 GLOSSARY_TITLE_STYLE = _style("BilingueTituloGlosario", size=18, leading=22, alignment=TA_CENTER)
 CREDIT_STYLE = _style("BilingueCreditos", size=11, leading=15, alignment=TA_CENTER)
+CREDIT_STYLE_FINO = _style("BilingueCreditosFino", size=9, leading=12, alignment=TA_CENTER)
 
 
 def _pagina_x(page_number: int) -> float:
@@ -308,16 +309,16 @@ def _creditos(pdf: canvas.Canvas, libro: dict) -> None:
     y = 560.0
     for texto in libro["creditos"]:
         if texto == "":
-            y -= 12
+            y -= 10
             if y < MARGIN_BOTTOM:
                 raise ValueError("los créditos no caben")
             continue
-        parrafo = Paragraph(html.escape(texto, quote=False), CREDIT_STYLE)
+        parrafo = Paragraph(html.escape(texto, quote=False), CREDIT_STYLE_FINO)
         _, alto = parrafo.wrap(TEXT_WIDTH, 120)
         if y - alto < MARGIN_BOTTOM:
             raise ValueError("los créditos no caben")
         parrafo.drawOn(pdf, MARGIN_OUTER, y - alto)
-        y -= alto + 6
+        y -= alto + 5
 
 
 def _glosario_parrafos(libro: dict) -> list[Paragraph]:
