@@ -6,9 +6,9 @@ Para copiar campo a campo en KDP al crear **dos títulos nuevos** (tapa blanda y
 
 | Formato | Archivo (en `obras/El rompedor de burbujas/bilingue-de/`) |
 |---|---|
-| Tapa blanda, interior | `Interior-bilingue-5.5x8.5.pdf` |
+| Tapa blanda, interior | `../KDP-preparacion/creditos-2026-12/bilingue-de/Interior-bilingue-creditos.pdf` (lleva la página de créditos en español y alemán, kdp-skill#14; sustituye a `Interior-bilingue-5.5x8.5.pdf`, mismas 209 páginas) |
 | Tapa blanda, cubierta | `cubierta/cubierta-bilingue.pdf` |
-| Ebook, manuscrito | `Der-Blasenbrecher-bilingue.epub` |
+| Ebook, manuscrito | `../KDP-preparacion/creditos-2026-12/bilingue-de/Der-Blasenbrecher-bilingue-creditos.epub` (con la página de créditos, kdp-skill#14; sustituye a `Der-Blasenbrecher-bilingue.epub`) |
 | Ebook, portada | `cubierta/portada-ebook.jpg` |
 
 ## Detalles (los dos formatos)

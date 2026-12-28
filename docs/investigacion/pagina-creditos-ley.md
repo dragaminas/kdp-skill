@@ -166,6 +166,10 @@ Dos búsquedas más, con fuentes primarias donde se pudo. Detalle en `docs/plane
 
 **Qué cambia en la recomendación:** el libro impreso lleva nombre, dirección postal y un correo de contacto de Eric, y una línea de imprenta («Impresión bajo demanda: Amazon»). En el ebook se pone lo mismo, por prudencia. La dirección y el correo los decide Eric.
 
+## 9. Decisión de Eric (2026-12-28)
+
+Eric eligió la dirección de un servicio para autores, la misma que ya figura en el Impressum de sus dos webs, y un correo de contacto. No vive en Berlín y no quiere su dirección particular en el libro. Los créditos llevan su nombre completo, esa dirección, el correo y, en los impresos, la línea de imprenta. El texto exacto está en `creditos.json`, en la carpeta de la obra (fuera de git). Sigue sin verificarse en una fuente oficial que una dirección de servicio valga como «Anschrift» (sección 5). El depósito en la Deutsche Nationalbibliothek tiene su propio ticket (kdp-skill#15).
+
 ## Lo no verificado
 
 - Quién es el fabricante según Amazon a efectos del Reglamento de seguridad de productos (una fuente secundaria dice que Amazon añade «Printed by Amazon on behalf of the author» con sus datos de contacto en la UE).
