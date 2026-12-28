@@ -99,6 +99,17 @@ class InteriorCreditos(unittest.TestCase):
         _viejo(self.base, {3: self.png}, self.viejo)
         montar_interior(str(self.base), {3: str(self.png)}, str(self.salida), PARRAFOS)
         self.assertEqual(comprobar(str(self.salida), str(self.viejo), PARRAFOS), [])
+    def test_creditos_con_guion_se_montan_y_comprueban(self):
+        _viejo(self.base, {3: self.png}, self.viejo)
+        parrafos = ["Albert-Einstein-Str. 47, 02977 Hoyerswerda"]
+        montar_interior(str(self.base), {3: str(self.png)}, str(self.salida), parrafos)
+        self.assertEqual(comprobar(str(self.salida), str(self.viejo), parrafos), [])
+
+    def test_creditos_con_guion_distinto_siguen_fallando(self):
+        _viejo(self.base, {3: self.png}, self.viejo)
+        montar_interior(str(self.base), {3: str(self.png)}, str(self.salida), ["a-b"])
+        self.assertTrue(comprobar(str(self.salida), str(self.viejo), ["a b"]))
+
 
     def test_comprobar_detecta_una_pagina_cambiada(self):
         _viejo(self.base, {3: self.png}, self.viejo)

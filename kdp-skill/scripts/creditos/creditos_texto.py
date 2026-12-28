@@ -80,6 +80,8 @@ def cargar_creditos(ruta: str, variante: str) -> list[str]:
     if parrafos[0] == "" or parrafos[-1] == "":
         raise ValueError(f"La variante {variante} no puede empezar ni acabar en blanco")
     for parrafo in parrafos:
+        if "\u00ad" in parrafo:
+            raise ValueError("los créditos no pueden llevar guion blando")
         if any(hueco in parrafo for hueco in HUECOS):
             raise ValueError(f"La variante {variante} contiene un hueco sin rellenar")
     return parrafos

@@ -32,6 +32,11 @@ class CargarCreditos(unittest.TestCase):
             ruta = self._json({"v": ["© 2026", texto]})
             with self.assertRaisesRegex(ValueError, "hueco"):
                 cargar_creditos(ruta, "v")
+    def test_guion_blando_se_rechaza(self):
+        ruta = self._json({"v": ["a\u00adb"]})
+        with self.assertRaisesRegex(ValueError, "los créditos no pueden llevar guion blando"):
+            cargar_creditos(ruta, "v")
+
 
     def test_no_es_lista_de_cadenas(self):
         for valor in ("texto", ["a", 3], []):

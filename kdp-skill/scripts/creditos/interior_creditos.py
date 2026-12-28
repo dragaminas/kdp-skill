@@ -141,7 +141,7 @@ def montar_interior(
                     fontname="Creditos",
                 )
                 x += fuente_pdf.text_length(palabra, fontsize=CUERPO) + espacio
-        texto_real = _normalizar(pagina_creditos.get_text())
+        texto_real = _normalizar(pagina_creditos.get_text().replace("\u00ad", "-"))
         texto_pedido = _normalizar(" ".join(parrafo for parrafo in parrafos if parrafo))
         if texto_real != texto_pedido:
             raise ValueError(f"los créditos no se han escrito bien: {texto_real!r} != {texto_pedido!r}")
@@ -240,7 +240,7 @@ def comprobar(nuevo_pdf: str, viejo_pdf: str, parrafos: list[str]) -> list[str]:
                 fallos.append(f"falta la ilustración de la página {pagina_vieja + 1}")
 
         if len(nuevo) > 1:
-            texto_creditos = _normalizar(nuevo[1].get_text())
+            texto_creditos = _normalizar(nuevo[1].get_text().replace("\u00ad", "-"))
             for parrafo in parrafos:
                 if parrafo and _normalizar(parrafo) not in texto_creditos:
                     fallos.append(f"falta un párrafo de créditos: {parrafo!r}")
