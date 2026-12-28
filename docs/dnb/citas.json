@@ -348,5 +348,19 @@
   "url": "https://kdp.amazon.com/es_ES/help/topic/GVEG4YA9G2T7N6DR",
   "leido": "2026-12-28",
   "cita": "Los pedidos de prueba y de copias para el autor no incluyen envío gratuito ni envío con Prime."
+ },
+ {
+  "id": "grupo-b",
+  "fichero": "dnb-ddc-sachgruppen.txt",
+  "url": "https://www.dnb.de/SharedDocs/Downloads/DE/Professionell/Erschliessen/ddcSachgruppenDNBAb2013.pdf?__blob=publicationFile&v=2",
+  "leido": "2026-12-28",
+  "cita": "Wird nur als zusätzliche Sachgruppe zusätzlich zu den Hauptsachgruppen 800-890 vergeben"
+ },
+ {
+  "id": "norma-sin-usar",
+  "fichero": "pflav.txt",
+  "url": "https://www.gesetze-im-internet.de/pflav/BJNR201300008.html",
+  "leido": "2026-12-28",
+  "cita": "Die Medienwerke sind in unbenutztem Zustand und in marktüblicher Ausführung abzuliefern."
  }
 ]
